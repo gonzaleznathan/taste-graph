@@ -1,0 +1,5082 @@
+{
+ "run_date": "2026-12-27",
+ "seconds": 49,
+ "machine": "Darwin x86_64, Python 3.12.15",
+ "dataset": {
+  "movies": 9742,
+  "ratings": 100836,
+  "users": 610,
+  "tags": 3683,
+  "repeated_ratings": 0,
+  "repeated_titles": 5,
+  "movies_without_year": 13,
+  "movies_without_genre": 34,
+  "movies_without_tags": 8170,
+  "checksum": "2252deabf7041a3ce2af9cb93ecd445c",
+  "name": "MovieLens ml-latest-small",
+  "source_md5": "31a303aabbc519bd33d025e44d6c2570"
+ },
+ "embedder": "all-MiniLM-L6-v2",
+ "seed": 42,
+ "settings": {
+  "collaborative": {
+   "shrinkage": 10,
+   "min_support": 2
+  },
+  "graph": {
+   "neighbors": 25,
+   "min_similarity": 0.3,
+   "damping": 0.5,
+   "louvain_resolution": 1.0
+  },
+  "hybrid": {
+   "weights": {
+    "ppr": 0.25,
+    "collaborative": 0.75,
+    "semantic": 0.0
+   }
+  },
+  "eligibility": {
+   "min_history_likes": 3,
+   "new_user_seeds": 5
+  },
+  "evaluation": {
+   "k": 10,
+   "bootstrap": 10000,
+   "head_share": 0.2,
+   "relevance_margin": 0.1
+  },
+  "split": {
+   "train": 0.7,
+   "validation": 0.15
+  }
+ },
+ "without_graph_weights": {
+  "ppr": 0.0,
+  "collaborative": 1.0,
+  "semantic": 0.0
+ },
+ "periods": {
+  "train_ends": "2013-08-18 10:49 UTC",
+  "validation_ends": "2016-11-19 08:04 UTC",
+  "first_rating": "1996-03-29 18:36 UTC",
+  "last_rating": "2018-09-24 14:27 UTC"
+ },
+ "tuning": {
+  "graph_options": 180,
+  "graph_top": [
+   {
+    "neighbors": 25,
+    "min_similarity": 0.3,
+    "damping": 0.5,
+    "weights": {
+     "ppr": 0.25,
+     "collaborative": 0.75,
+     "semantic": 0.0
+    },
+    "ndcg": 0.31102698568627984
+   },
+   {
+    "neighbors": 25,
+    "min_similarity": 0.5,
+    "damping": 0.5,
+    "weights": {
+     "ppr": 0.25,
+     "collaborative": 0.75,
+     "semantic": 0.0
+    },
+    "ndcg": 0.31091809758622535
+   },
+   {
+    "neighbors": 25,
+    "min_similarity": 0.5,
+    "damping": 0.7,
+    "weights": {
+     "ppr": 0.25,
+     "collaborative": 0.75,
+     "semantic": 0.0
+    },
+    "ndcg": 0.3066624278907361
+   },
+   {
+    "neighbors": 25,
+    "min_similarity": 0.3,
+    "damping": 0.7,
+    "weights": {
+     "ppr": 0.25,
+     "collaborative": 0.75,
+     "semantic": 0.0
+    },
+    "ndcg": 0.30654939568269934
+   },
+   {
+    "neighbors": 10,
+    "min_similarity": 0.3,
+    "damping": 0.5,
+    "weights": {
+     "ppr": 0.25,
+     "collaborative": 0.75,
+     "semantic": 0.0
+    },
+    "ndcg": 0.30479365230539934
+   },
+   {
+    "neighbors": 10,
+    "min_similarity": 0.5,
+    "damping": 0.5,
+    "weights": {
+     "ppr": 0.25,
+     "collaborative": 0.75,
+     "semantic": 0.0
+    },
+    "ndcg": 0.3044303336601761
+   },
+   {
+    "neighbors": 25,
+    "min_similarity": 0.5,
+    "damping": 0.85,
+    "weights": {
+     "ppr": 0.25,
+     "collaborative": 0.75,
+     "semantic": 0.0
+    },
+    "ndcg": 0.30353108168397036
+   },
+   {
+    "neighbors": 25,
+    "min_similarity": 0.3,
+    "damping": 0.85,
+    "weights": {
+     "ppr": 0.25,
+     "collaborative": 0.75,
+     "semantic": 0.0
+    },
+    "ndcg": 0.3029251694154089
+   },
+   {
+    "neighbors": 10,
+    "min_similarity": 0.3,
+    "damping": 0.7,
+    "weights": {
+     "ppr": 0.25,
+     "collaborative": 0.75,
+     "semantic": 0.0
+    },
+    "ndcg": 0.3003261399023048
+   },
+   {
+    "neighbors": 10,
+    "min_similarity": 0.5,
+    "damping": 0.7,
+    "weights": {
+     "ppr": 0.25,
+     "collaborative": 0.75,
+     "semantic": 0.0
+    },
+    "ndcg": 0.2989616143591057
+   }
+  ],
+  "graph_worst": 0.08569106505169923,
+  "collaborative": [
+   {
+    "shrinkage": 0,
+    "min_support": 2,
+    "ndcg": 0.2961841935672504
+   },
+   {
+    "shrinkage": 0,
+    "min_support": 3,
+    "ndcg": 0.3004039843034484
+   },
+   {
+    "shrinkage": 5,
+    "min_support": 2,
+    "ndcg": 0.31779907247179207
+   },
+   {
+    "shrinkage": 5,
+    "min_support": 3,
+    "ndcg": 0.3216890007470731
+   },
+   {
+    "shrinkage": 10,
+    "min_support": 2,
+    "ndcg": 0.32575796989419004
+   },
+   {
+    "shrinkage": 10,
+    "min_support": 3,
+    "ndcg": 0.324766958800895
+   },
+   {
+    "shrinkage": 25,
+    "min_support": 2,
+    "ndcg": 0.3188699446444162
+   },
+   {
+    "shrinkage": 25,
+    "min_support": 3,
+    "ndcg": 0.31746749853356576
+   },
+   {
+    "shrinkage": 50,
+    "min_support": 2,
+    "ndcg": 0.3179530794376786
+   },
+   {
+    "shrinkage": 50,
+    "min_support": 3,
+    "ndcg": 0.31797499544344954
+   }
+  ],
+  "without_graph": [
+   {
+    "weights": {
+     "ppr": 0.0,
+     "collaborative": 0.0,
+     "semantic": 1.0
+    },
+    "ndcg": 0.11118686173678252
+   },
+   {
+    "weights": {
+     "ppr": 0.0,
+     "collaborative": 0.25,
+     "semantic": 0.75
+    },
+    "ndcg": 0.2602610629931154
+   },
+   {
+    "weights": {
+     "ppr": 0.0,
+     "collaborative": 0.5,
+     "semantic": 0.5
+    },
+    "ndcg": 0.2950896766249368
+   },
+   {
+    "weights": {
+     "ppr": 0.0,
+     "collaborative": 0.75,
+     "semantic": 0.25
+    },
+    "ndcg": 0.3018932560019974
+   },
+   {
+    "weights": {
+     "ppr": 0.0,
+     "collaborative": 1.0,
+     "semantic": 0.0
+    },
+    "ndcg": 0.32575796989418987
+   }
+  ]
+ },
+ "stages": {
+  "validation": {
+   "fitted_on": {
+    "ratings": 70585,
+    "likes": 34362,
+    "users": 453,
+    "catalog": 7056,
+    "films_with_tags": 1315,
+    "films_with_genres": 7056,
+    "last_rating": 1376822924,
+    "embedder": "all-MiniLM-L6-v2"
+   },
+   "cases": {
+    "users_in_window": 106,
+    "too_little_history": 1,
+    "too_few_likes": 0,
+    "no_later_likes": 0,
+    "window_likes": 7816,
+    "window_likes_outside_catalog": 1308,
+    "eligible": 105,
+    "targets": 5936
+   },
+   "cohorts": {
+    "all": {
+     "people": 105,
+     "targets": 5936,
+     "median_targets": 29.0,
+     "median_seeds": 5.0,
+     "methods": {
+      "popularity": {
+       "ndcg": {
+        "mean": 0.24525119097135695,
+        "low": 0.196584529457579,
+        "high": 0.293867655558755
+       },
+       "recall": {
+        "mean": 0.05903969814927877,
+        "low": 0.04137993533479371,
+        "high": 0.08305389289812015
+       },
+       "hit_rate": {
+        "mean": 0.6857142857142857,
+        "low": 0.6,
+        "high": 0.7714285714285715
+       },
+       "diversity": {
+        "mean": 0.4780561938172295,
+        "low": 0.4732102806795211,
+        "high": 0.4832385884580158
+       },
+       "novelty": {
+        "mean": 8.218137889494994,
+        "low": 8.188018859639978,
+        "high": 8.253132191406884
+       },
+       "tail_share": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "coverage": 0.006802721088435374,
+       "exposure": {
+        "Top 1%": 1.0,
+        "1 to 5%": 0.0,
+        "5 to 20%": 0.0,
+        "20 to 50%": 0.0,
+        "Bottom 50%": 0.0
+       }
+      },
+      "collaborative": {
+       "ndcg": {
+        "mean": 0.32575796989419004,
+        "low": 0.27685971287569305,
+        "high": 0.37674662789921126
+       },
+       "recall": {
+        "mean": 0.10000333214318959,
+        "low": 0.07670695485235866,
+        "high": 0.12734836322463794
+       },
+       "hit_rate": {
+        "mean": 0.8285714285714286,
+        "low": 0.7523809523809524,
+        "high": 0.8952380952380953
+       },
+       "diversity": {
+        "mean": 0.5001413623491923,
+        "low": 0.49439349703135943,
+        "high": 0.5057226897918042
+       },
+       "novelty": {
+        "mean": 8.749449106921741,
+        "low": 8.659728642316555,
+        "high": 8.852682593786325
+       },
+       "tail_share": {
+        "mean": 0.0019047619047619048,
+        "low": 0.0,
+        "high": 0.005714285714285715
+       },
+       "coverage": 0.017006802721088437,
+       "exposure": {
+        "Top 1%": 0.8657142857142858,
+        "1 to 5%": 0.11142857142857143,
+        "5 to 20%": 0.02095238095238095,
+        "20 to 50%": 0.0019047619047619048,
+        "Bottom 50%": 0.0
+       }
+      },
+      "semantic": {
+       "ndcg": {
+        "mean": 0.11118686173678245,
+        "low": 0.08618531511135222,
+        "high": 0.13763665198502206
+       },
+       "recall": {
+        "mean": 0.028543370193552877,
+        "low": 0.01981229765667644,
+        "high": 0.038677462127738836
+       },
+       "hit_rate": {
+        "mean": 0.5428571428571428,
+        "low": 0.44761904761904764,
+        "high": 0.638095238095238
+       },
+       "diversity": {
+        "mean": 0.3478253160204206,
+        "low": 0.33990387787421544,
+        "high": 0.35560961222364784
+       },
+       "novelty": {
+        "mean": 12.531251865733473,
+        "low": 12.274882463555532,
+        "high": 12.78603208654762
+       },
+       "tail_share": {
+        "mean": 0.4819047619047619,
+        "low": 0.4247619047619048,
+        "high": 0.5390476190476191
+       },
+       "coverage": 0.05470521541950114,
+       "exposure": {
+        "Top 1%": 0.08190476190476191,
+        "1 to 5%": 0.18857142857142858,
+        "5 to 20%": 0.24761904761904763,
+        "20 to 50%": 0.17047619047619048,
+        "Bottom 50%": 0.31142857142857144
+       }
+      },
+      "graph": {
+       "ndcg": {
+        "mean": 0.31102698568627973,
+        "low": 0.2647727125083841,
+        "high": 0.3591675705126697
+       },
+       "recall": {
+        "mean": 0.09436873614674744,
+        "low": 0.07194275030517826,
+        "high": 0.12102561643382095
+       },
+       "hit_rate": {
+        "mean": 0.8095238095238095,
+        "low": 0.7333333333333333,
+        "high": 0.8857142857142857
+       },
+       "diversity": {
+        "mean": 0.472294236932482,
+        "low": 0.4656764662833441,
+        "high": 0.47871393408803714
+       },
+       "novelty": {
+        "mean": 9.230851299806314,
+        "low": 9.112454708409652,
+        "high": 9.36035373929503
+       },
+       "tail_share": {
+        "mean": 0.0038095238095238095,
+        "low": 0.0,
+        "high": 0.008571428571428572
+       },
+       "coverage": 0.02919501133786848,
+       "exposure": {
+        "Top 1%": 0.6390476190476191,
+        "1 to 5%": 0.2895238095238095,
+        "5 to 20%": 0.06761904761904762,
+        "20 to 50%": 0.0038095238095238095,
+        "Bottom 50%": 0.0
+       }
+      }
+     },
+     "differences": [
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "ndcg",
+       "mean": 0.06577579471492276,
+       "low": 0.023355667481107144,
+       "high": 0.10464928434673308,
+       "margin": 0.024525119097135697,
+       "verdict": "better"
+      },
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "recall",
+       "mean": 0.03532903799746868,
+       "low": 0.01925170533962852,
+       "high": 0.052937909508426854
+      },
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "hit_rate",
+       "mean": 0.12380952380952381,
+       "low": 0.0380952380952381,
+       "high": 0.20952380952380953
+      },
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "diversity",
+       "mean": -0.00576195688474746,
+       "low": -0.013228199056216649,
+       "high": 0.001747079612243743
+      },
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "novelty",
+       "mean": 1.0127134103113204,
+       "low": 0.8960160990423598,
+       "high": 1.1428264420929246
+      },
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "tail_share",
+       "mean": 0.0038095238095238095,
+       "low": 0.0,
+       "high": 0.008571428571428572
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "ndcg",
+       "mean": -0.014730984207910231,
+       "low": -0.04445393883935583,
+       "high": 0.012616898294812039,
+       "margin": 0.032575796989419,
+       "verdict": "inconclusive"
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "recall",
+       "mean": -0.0056345959964421485,
+       "low": -0.016843547771034393,
+       "high": 0.005990440967545112
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "hit_rate",
+       "mean": -0.01904761904761905,
+       "low": -0.0761904761904762,
+       "high": 0.0380952380952381
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "diversity",
+       "mean": -0.027847125416710264,
+       "low": -0.0342907998533476,
+       "high": -0.021464248476993474
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "novelty",
+       "mean": 0.4814021928845729,
+       "low": 0.4142159302367183,
+       "high": 0.552763981318136
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "tail_share",
+       "mean": 0.0019047619047619052,
+       "low": -0.0038095238095238095,
+       "high": 0.007619047619047619
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "ndcg",
+       "mean": 0.1998401239494973,
+       "low": 0.16326173136776467,
+       "high": 0.23688140250055442,
+       "margin": 0.011118686173678246,
+       "verdict": "better"
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "recall",
+       "mean": 0.06582536595319456,
+       "low": 0.04598380873511376,
+       "high": 0.09104843985740858
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "hit_rate",
+       "mean": 0.26666666666666666,
+       "low": 0.18095238095238095,
+       "high": 0.3619047619047619
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "diversity",
+       "mean": 0.12446892091206142,
+       "low": 0.11561295385871616,
+       "high": 0.1335567266316641
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "novelty",
+       "mean": -3.300400565927161,
+       "low": -3.495153806344795,
+       "high": -3.107413227136412
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "tail_share",
+       "mean": -0.47809523809523813,
+       "low": -0.5352380952380952,
+       "high": -0.42095238095238097
+      }
+     ]
+    },
+    "returning": {
+     "people": 14,
+     "targets": 381,
+     "median_targets": 11.0,
+     "median_seeds": 162.0,
+     "methods": {
+      "popularity": {
+       "ndcg": {
+        "mean": 0.15224445995893574,
+        "low": 0.060090838270641864,
+        "high": 0.25742683202512945
+       },
+       "recall": {
+        "mean": 0.09549448768557556,
+        "low": 0.014405340281849354,
+        "high": 0.2404167538697117
+       },
+       "hit_rate": {
+        "mean": 0.5714285714285714,
+        "low": 0.2857142857142857,
+        "high": 0.7857142857142857
+       },
+       "diversity": {
+        "mean": 0.51215960085392,
+        "low": 0.49609553734106676,
+        "high": 0.5302652625100953
+       },
+       "novelty": {
+        "mean": 8.546967157187616,
+        "low": 8.408000214931302,
+        "high": 8.697191239147461
+       },
+       "tail_share": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "coverage": 0.006802721088435374,
+       "exposure": {
+        "Top 1%": 1.0,
+        "1 to 5%": 0.0,
+        "5 to 20%": 0.0,
+        "20 to 50%": 0.0,
+        "Bottom 50%": 0.0
+       }
+      },
+      "collaborative": {
+       "ndcg": {
+        "mean": 0.2509003342529465,
+        "low": 0.10242447868826397,
+        "high": 0.41794472147885736
+       },
+       "recall": {
+        "mean": 0.11555978949893515,
+        "low": 0.024894016468457708,
+        "high": 0.26159617985899225
+       },
+       "hit_rate": {
+        "mean": 0.5714285714285714,
+        "low": 0.2857142857142857,
+        "high": 0.7857142857142857
+       },
+       "diversity": {
+        "mean": 0.5208498899425779,
+        "low": 0.5049318486026355,
+        "high": 0.5376328004790204
+       },
+       "novelty": {
+        "mean": 8.870281842529062,
+        "low": 8.734974590919341,
+        "high": 9.011092939546177
+       },
+       "tail_share": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "coverage": 0.008078231292517007,
+       "exposure": {
+        "Top 1%": 0.85,
+        "1 to 5%": 0.15,
+        "5 to 20%": 0.0,
+        "20 to 50%": 0.0,
+        "Bottom 50%": 0.0
+       }
+      },
+      "semantic": {
+       "ndcg": {
+        "mean": 0.015720840449862872,
+        "low": 0.0,
+        "high": 0.047162521349588614
+       },
+       "recall": {
+        "mean": 0.0006493506493506494,
+        "low": 0.0,
+        "high": 0.001948051948051948
+       },
+       "hit_rate": {
+        "mean": 0.07142857142857142,
+        "low": 0.0,
+        "high": 0.21428571428571427
+       },
+       "diversity": {
+        "mean": 0.3147497432572501,
+        "low": 0.29419367292097637,
+        "high": 0.334856607232775
+       },
+       "novelty": {
+        "mean": 14.012763103234656,
+        "low": 13.812230343203325,
+        "high": 14.19094830896745
+       },
+       "tail_share": {
+        "mean": 0.8142857142857144,
+        "low": 0.7642857142857142,
+        "high": 0.8571428571428574
+       },
+       "coverage": 0.009212018140589568,
+       "exposure": {
+        "Top 1%": 0.0,
+        "1 to 5%": 0.014285714285714285,
+        "5 to 20%": 0.17142857142857143,
+        "20 to 50%": 0.20714285714285716,
+        "Bottom 50%": 0.6071428571428571
+       }
+      },
+      "graph": {
+       "ndcg": {
+        "mean": 0.19183510543395368,
+        "low": 0.09312908854750608,
+        "high": 0.29414198803352987
+       },
+       "recall": {
+        "mean": 0.10805709518029293,
+        "low": 0.02083160318259415,
+        "high": 0.2534779225760126
+       },
+       "hit_rate": {
+        "mean": 0.5714285714285714,
+        "low": 0.2857142857142857,
+        "high": 0.7857142857142857
+       },
+       "diversity": {
+        "mean": 0.48345906819616047,
+        "low": 0.468304552297507,
+        "high": 0.4991575743470873
+       },
+       "novelty": {
+        "mean": 9.658795257921104,
+        "low": 9.48573691103936,
+        "high": 9.825103583254142
+       },
+       "tail_share": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "coverage": 0.011763038548752835,
+       "exposure": {
+        "Top 1%": 0.45,
+        "1 to 5%": 0.4857142857142857,
+        "5 to 20%": 0.06428571428571428,
+        "20 to 50%": 0.0,
+        "Bottom 50%": 0.0
+       }
+      }
+     },
+     "differences": [
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "ndcg",
+       "mean": 0.039590645475017894,
+       "low": -0.01310513912425133,
+       "high": 0.1002521212362511,
+       "margin": 0.015224445995893574,
+       "verdict": "maintained"
+      },
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "recall",
+       "mean": 0.012562607494717366,
+       "low": -0.001307596513075965,
+       "high": 0.033895581799882335
+      },
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "hit_rate",
+       "mean": 0.0,
+       "low": 0.0,
+       "high": 0.0
+      },
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "diversity",
+       "mean": -0.02870053265775953,
+       "low": -0.05130530148744583,
+       "high": -0.007180281675287656
+      },
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "novelty",
+       "mean": 1.1118281007334894,
+       "low": 0.9865326136408722,
+       "high": 1.2281339887849825
+      },
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "tail_share",
+       "mean": 0.0,
+       "low": 0.0,
+       "high": 0.0
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "ndcg",
+       "mean": -0.05906522881899284,
+       "low": -0.14843140279458705,
+       "high": 0.01217288058903356,
+       "margin": 0.02509003342529465,
+       "verdict": "inconclusive"
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "recall",
+       "mean": -0.007502694318642216,
+       "low": -0.0180458973797349,
+       "high": 0.0015197568389057749
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "hit_rate",
+       "mean": 0.0,
+       "low": 0.0,
+       "high": 0.0
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "diversity",
+       "mean": -0.03739082174641745,
+       "low": -0.053962930238672664,
+       "high": -0.01971311420202256
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "novelty",
+       "mean": 0.7885134153920453,
+       "low": 0.6635859170362499,
+       "high": 0.9161801092086254
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "tail_share",
+       "mean": 0.0,
+       "low": 0.0,
+       "high": 0.0
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "ndcg",
+       "mean": 0.17611426498409077,
+       "low": 0.07562570376820292,
+       "high": 0.2808976915471678,
+       "margin": 0.0015720840449862873,
+       "verdict": "better"
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "recall",
+       "mean": 0.10740774453094229,
+       "low": 0.020179051974635348,
+       "high": 0.2531466503737992
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "hit_rate",
+       "mean": 0.5,
+       "low": 0.21428571428571427,
+       "high": 0.7857142857142857
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "diversity",
+       "mean": 0.16870932493891036,
+       "low": 0.14613022772329196,
+       "high": 0.19470665901899337
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "novelty",
+       "mean": -4.353967845313546,
+       "low": -4.606462697282688,
+       "high": -4.0831141729553915
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "tail_share",
+       "mean": -0.8142857142857144,
+       "low": -0.8571428571428574,
+       "high": -0.7642857142857142
+      }
+     ]
+    },
+    "new": {
+     "people": 91,
+     "targets": 5555,
+     "median_targets": 31.0,
+     "median_seeds": 5.0,
+     "methods": {
+      "popularity": {
+       "ndcg": {
+        "mean": 0.25955991881942175,
+        "low": 0.20640946459636705,
+        "high": 0.314670729299457
+       },
+       "recall": {
+        "mean": 0.05343126898984849,
+        "low": 0.040826439015002484,
+        "high": 0.06711049327054491
+       },
+       "hit_rate": {
+        "mean": 0.7032967032967034,
+        "low": 0.6043956043956044,
+        "high": 0.7912087912087912
+       },
+       "diversity": {
+        "mean": 0.4728095158115848,
+        "low": 0.46881893222312354,
+        "high": 0.4771044987816732
+       },
+       "novelty": {
+        "mean": 8.167548771388438,
+        "low": 8.156287410287176,
+        "high": 8.179255546924432
+       },
+       "tail_share": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "coverage": 0.002976190476190476,
+       "exposure": {
+        "Top 1%": 1.0,
+        "1 to 5%": 0.0,
+        "5 to 20%": 0.0,
+        "20 to 50%": 0.0,
+        "Bottom 50%": 0.0
+       }
+      },
+      "collaborative": {
+       "ndcg": {
+        "mean": 0.3372745292236121,
+        "low": 0.28716993551072273,
+        "high": 0.3880517396495463
+       },
+       "recall": {
+        "mean": 0.09761003101153642,
+        "low": 0.07792464027508628,
+        "high": 0.12001175416014
+       },
+       "hit_rate": {
+        "mean": 0.8681318681318682,
+        "low": 0.7912087912087912,
+        "high": 0.9340659340659341
+       },
+       "diversity": {
+        "mean": 0.49695543502713296,
+        "low": 0.49120297606338514,
+        "high": 0.502563203052505
+       },
+       "novelty": {
+        "mean": 8.730859455289846,
+        "low": 8.62844782293376,
+        "high": 8.845304755524538
+       },
+       "tail_share": {
+        "mean": 0.002197802197802198,
+        "low": 0.0,
+        "high": 0.006593406593406594
+       },
+       "coverage": 0.015873015873015872,
+       "exposure": {
+        "Top 1%": 0.8681318681318682,
+        "1 to 5%": 0.1054945054945055,
+        "5 to 20%": 0.024175824175824177,
+        "20 to 50%": 0.002197802197802198,
+        "Bottom 50%": 0.0
+       }
+      },
+      "semantic": {
+       "ndcg": {
+        "mean": 0.1258739419347701,
+        "low": 0.09839253927372611,
+        "high": 0.15544577033359516
+       },
+       "recall": {
+        "mean": 0.03283475781573783,
+        "low": 0.023068043519221256,
+        "high": 0.044453386549806934
+       },
+       "hit_rate": {
+        "mean": 0.6153846153846154,
+        "low": 0.5164835164835165,
+        "high": 0.7142857142857143
+       },
+       "diversity": {
+        "mean": 0.352913865676293,
+        "low": 0.344472346495796,
+        "high": 0.36104737934502923
+       },
+       "novelty": {
+        "mean": 12.303327059964063,
+        "low": 12.04321617428459,
+        "high": 12.571984485821757
+       },
+       "tail_share": {
+        "mean": 0.4307692307692309,
+        "low": 0.37252747252747254,
+        "high": 0.49010989010989
+       },
+       "coverage": 0.05172902494331066,
+       "exposure": {
+        "Top 1%": 0.0945054945054945,
+        "1 to 5%": 0.2153846153846154,
+        "5 to 20%": 0.25934065934065936,
+        "20 to 50%": 0.16483516483516483,
+        "Bottom 50%": 0.26593406593406593
+       }
+      },
+      "graph": {
+       "ndcg": {
+        "mean": 0.3293641980327915,
+        "low": 0.2791555350235048,
+        "high": 0.3810226301116304
+       },
+       "recall": {
+        "mean": 0.0922628347569712,
+        "low": 0.07338789088226688,
+        "high": 0.11277965516767417
+       },
+       "hit_rate": {
+        "mean": 0.8461538461538461,
+        "low": 0.7692307692307693,
+        "high": 0.9120879120879121
+       },
+       "diversity": {
+        "mean": 0.4705765705842238,
+        "low": 0.46339823555324106,
+        "high": 0.47743275770610505
+       },
+       "novelty": {
+        "mean": 9.165013767788654,
+        "low": 9.03558268885663,
+        "high": 9.30311443687419
+       },
+       "tail_share": {
+        "mean": 0.004395604395604396,
+        "low": 0.0,
+        "high": 0.009890109890109891
+       },
+       "coverage": 0.025935374149659865,
+       "exposure": {
+        "Top 1%": 0.6681318681318681,
+        "1 to 5%": 0.25934065934065936,
+        "5 to 20%": 0.06813186813186813,
+        "20 to 50%": 0.004395604395604396,
+        "Bottom 50%": 0.0
+       }
+      }
+     },
+     "differences": [
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "ndcg",
+       "mean": 0.06980427921336967,
+       "low": 0.021379299160642563,
+       "high": 0.11563052534931323,
+       "margin": 0.025955991881942177,
+       "verdict": "better"
+      },
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "recall",
+       "mean": 0.03883156576712272,
+       "low": 0.020360551879732153,
+       "high": 0.05870618473430248
+      },
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "hit_rate",
+       "mean": 0.14285714285714285,
+       "low": 0.04395604395604396,
+       "high": 0.24175824175824176
+      },
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "diversity",
+       "mean": -0.0022329452273609873,
+       "low": -0.00984799590084579,
+       "high": 0.005365648832949958
+      },
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "novelty",
+       "mean": 0.9974649964002174,
+       "low": 0.8615580127268063,
+       "high": 1.1417815979917671
+      },
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "tail_share",
+       "mean": 0.004395604395604396,
+       "low": 0.0,
+       "high": 0.009890109890109891
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "ndcg",
+       "mean": -0.0079103311908206,
+       "low": -0.03950517099736632,
+       "high": 0.020868755135915223,
+       "margin": 0.03372745292236121,
+       "verdict": "inconclusive"
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "recall",
+       "mean": -0.005347196254565216,
+       "low": -0.017757856862722528,
+       "high": 0.008019787611870976
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "hit_rate",
+       "mean": -0.02197802197802198,
+       "low": -0.08791208791208792,
+       "high": 0.04395604395604396
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "diversity",
+       "mean": -0.026378864442909156,
+       "low": -0.03333452658338861,
+       "high": -0.01956452359701251
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "novelty",
+       "mean": 0.43415431249880787,
+       "low": 0.3654496426128967,
+       "high": 0.5082971734315026
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "tail_share",
+       "mean": 0.002197802197802198,
+       "low": -0.004395604395604396,
+       "high": 0.008791208791208791
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "ndcg",
+       "mean": 0.2034902560980214,
+       "low": 0.16507819223391487,
+       "high": 0.24380037853475753,
+       "margin": 0.012587394193477012,
+       "verdict": "better"
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "recall",
+       "mean": 0.05942807694123337,
+       "low": 0.044354155830406486,
+       "high": 0.07624064099785194
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "hit_rate",
+       "mean": 0.23076923076923078,
+       "low": 0.14285714285714285,
+       "high": 0.31895604395603994
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "diversity",
+       "mean": 0.11766270490793082,
+       "low": 0.10925628543718831,
+       "high": 0.1266513991159397
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "novelty",
+       "mean": -3.138313292175409,
+       "low": -3.3362659896044513,
+       "high": -2.943495014099674
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "tail_share",
+       "mean": -0.4263736263736264,
+       "low": -0.48461538461538456,
+       "high": -0.3681318681318682
+      }
+     ]
+    }
+   },
+   "ablation": {
+    "all": {
+     "people": 105,
+     "targets": 5936,
+     "median_targets": 29.0,
+     "median_seeds": 5.0,
+     "methods": {
+      "graph": {
+       "ndcg": {
+        "mean": 0.31102698568627973,
+        "low": 0.2647727125083841,
+        "high": 0.3591675705126697
+       },
+       "recall": {
+        "mean": 0.09436873614674744,
+        "low": 0.07194275030517826,
+        "high": 0.12102561643382095
+       },
+       "hit_rate": {
+        "mean": 0.8095238095238095,
+        "low": 0.7333333333333333,
+        "high": 0.8857142857142857
+       },
+       "diversity": {
+        "mean": 0.472294236932482,
+        "low": 0.4656764662833441,
+        "high": 0.47871393408803714
+       },
+       "novelty": {
+        "mean": 9.230851299806314,
+        "low": 9.112454708409652,
+        "high": 9.36035373929503
+       },
+       "tail_share": {
+        "mean": 0.0038095238095238095,
+        "low": 0.0,
+        "high": 0.008571428571428572
+       },
+       "coverage": 0.02919501133786848,
+       "exposure": {
+        "Top 1%": 0.6390476190476191,
+        "1 to 5%": 0.2895238095238095,
+        "5 to 20%": 0.06761904761904762,
+        "20 to 50%": 0.0038095238095238095,
+        "Bottom 50%": 0.0
+       }
+      },
+      "spec_defaults": {
+       "ndcg": {
+        "mean": 0.22935124060546877,
+        "low": 0.1880766862440663,
+        "high": 0.2713895278906697
+       },
+       "recall": {
+        "mean": 0.0571850736073856,
+        "low": 0.043991973321516206,
+        "high": 0.07115661653531383
+       },
+       "hit_rate": {
+        "mean": 0.6952380952380952,
+        "low": 0.6095238095238096,
+        "high": 0.780952380952381
+       },
+       "diversity": {
+        "mean": 0.41737622363226756,
+        "low": 0.41114423628364294,
+        "high": 0.42361882866848083
+       },
+       "novelty": {
+        "mean": 10.175910573605478,
+        "low": 10.031152816361832,
+        "high": 10.327649905848185
+       },
+       "tail_share": {
+        "mean": 0.01904761904761905,
+        "low": 0.00857142857142857,
+        "high": 0.03238095238095238
+       },
+       "coverage": 0.03826530612244898,
+       "exposure": {
+        "Top 1%": 0.26476190476190475,
+        "1 to 5%": 0.44571428571428573,
+        "5 to 20%": 0.2704761904761905,
+        "20 to 50%": 0.01904761904761905,
+        "Bottom 50%": 0.0
+       }
+      },
+      "ppr_only": {
+       "ndcg": {
+        "mean": 0.1070641919658127,
+        "low": 0.08058861919221433,
+        "high": 0.13574030066674259
+       },
+       "recall": {
+        "mean": 0.027421547437425555,
+        "low": 0.019198225359190402,
+        "high": 0.036552070163210236
+       },
+       "hit_rate": {
+        "mean": 0.5047619047619047,
+        "low": 0.4095238095238095,
+        "high": 0.6
+       },
+       "diversity": {
+        "mean": 0.3900715416386014,
+        "low": 0.3793396658556802,
+        "high": 0.4010432737001351
+       },
+       "novelty": {
+        "mean": 12.529860962881989,
+        "low": 12.3033405987822,
+        "high": 12.75837568173866
+       },
+       "tail_share": {
+        "mean": 0.48190476190476184,
+        "low": 0.42857142857142855,
+        "high": 0.5361904761904762
+       },
+       "coverage": 0.05895691609977324,
+       "exposure": {
+        "Top 1%": 0.09047619047619047,
+        "1 to 5%": 0.15904761904761905,
+        "5 to 20%": 0.26857142857142857,
+        "20 to 50%": 0.19714285714285715,
+        "Bottom 50%": 0.28476190476190477
+       }
+      },
+      "no_graph": {
+       "ndcg": {
+        "mean": 0.32575796989419004,
+        "low": 0.27685971287569305,
+        "high": 0.37674662789921126
+       },
+       "recall": {
+        "mean": 0.10000333214318959,
+        "low": 0.07670695485235866,
+        "high": 0.12734836322463794
+       },
+       "hit_rate": {
+        "mean": 0.8285714285714286,
+        "low": 0.7523809523809524,
+        "high": 0.8952380952380953
+       },
+       "diversity": {
+        "mean": 0.5001413623491923,
+        "low": 0.49439349703135943,
+        "high": 0.5057226897918042
+       },
+       "novelty": {
+        "mean": 8.749449106921741,
+        "low": 8.659728642316555,
+        "high": 8.852682593786325
+       },
+       "tail_share": {
+        "mean": 0.0019047619047619048,
+        "low": 0.0,
+        "high": 0.005714285714285715
+       },
+       "coverage": 0.017006802721088437,
+       "exposure": {
+        "Top 1%": 0.8657142857142858,
+        "1 to 5%": 0.11142857142857143,
+        "5 to 20%": 0.02095238095238095,
+        "20 to 50%": 0.0019047619047619048,
+        "Bottom 50%": 0.0
+       }
+      }
+     },
+     "differences": [
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "ndcg",
+       "mean": 0.08167574508081098,
+       "low": 0.05391715156801189,
+       "high": 0.11027103934338796,
+       "margin": 0.022935124060546878,
+       "verdict": "better"
+      },
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "recall",
+       "mean": 0.03718366253936184,
+       "low": 0.019407587755819505,
+       "high": 0.06125970690345163
+      },
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "hit_rate",
+       "mean": 0.11428571428571428,
+       "low": 0.0380952380952381,
+       "high": 0.19047619047619047
+      },
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "diversity",
+       "mean": 0.054918013300214494,
+       "low": 0.0483968500154359,
+       "high": 0.06135690285336404
+      },
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "novelty",
+       "mean": -0.9450592737991667,
+       "low": -1.015950100279614,
+       "high": -0.877290885243247
+      },
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "tail_share",
+       "mean": -0.015238095238095238,
+       "low": -0.026666666666666665,
+       "high": -0.006666666666666666
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "ndcg",
+       "mean": 0.20396279372046705,
+       "low": 0.16751446508712914,
+       "high": 0.24143944406410953,
+       "margin": 0.01070641919658127,
+       "verdict": "better"
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "recall",
+       "mean": 0.06694718870932188,
+       "low": 0.04639143856478807,
+       "high": 0.0926424723053695
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "hit_rate",
+       "mean": 0.3047619047619048,
+       "low": 0.21904761904761905,
+       "high": 0.3904761904761905
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "diversity",
+       "mean": 0.08222269529388064,
+       "low": 0.07155867304830324,
+       "high": 0.09295316781316484
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "novelty",
+       "mean": -3.299009663075674,
+       "low": -3.48119880894075,
+       "high": -3.11788396255652
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "tail_share",
+       "mean": -0.47809523809523813,
+       "low": -0.5314285714285714,
+       "high": -0.42571428571428566
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "ndcg",
+       "mean": -0.014730984207910231,
+       "low": -0.04445393883935583,
+       "high": 0.012616898294812039,
+       "margin": 0.032575796989419,
+       "verdict": "inconclusive"
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "recall",
+       "mean": -0.0056345959964421485,
+       "low": -0.016843547771034393,
+       "high": 0.005990440967545112
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "hit_rate",
+       "mean": -0.01904761904761905,
+       "low": -0.0761904761904762,
+       "high": 0.0380952380952381
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "diversity",
+       "mean": -0.027847125416710264,
+       "low": -0.0342907998533476,
+       "high": -0.021464248476993474
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "novelty",
+       "mean": 0.4814021928845729,
+       "low": 0.4142159302367183,
+       "high": 0.552763981318136
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "tail_share",
+       "mean": 0.0019047619047619052,
+       "low": -0.0038095238095238095,
+       "high": 0.007619047619047619
+      }
+     ]
+    },
+    "returning": {
+     "people": 14,
+     "targets": 381,
+     "median_targets": 11.0,
+     "median_seeds": 162.0,
+     "methods": {
+      "graph": {
+       "ndcg": {
+        "mean": 0.19183510543395368,
+        "low": 0.09312908854750608,
+        "high": 0.29414198803352987
+       },
+       "recall": {
+        "mean": 0.10805709518029293,
+        "low": 0.02083160318259415,
+        "high": 0.2534779225760126
+       },
+       "hit_rate": {
+        "mean": 0.5714285714285714,
+        "low": 0.2857142857142857,
+        "high": 0.7857142857142857
+       },
+       "diversity": {
+        "mean": 0.48345906819616047,
+        "low": 0.468304552297507,
+        "high": 0.4991575743470873
+       },
+       "novelty": {
+        "mean": 9.658795257921104,
+        "low": 9.48573691103936,
+        "high": 9.825103583254142
+       },
+       "tail_share": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "coverage": 0.011763038548752835,
+       "exposure": {
+        "Top 1%": 0.45,
+        "1 to 5%": 0.4857142857142857,
+        "5 to 20%": 0.06428571428571428,
+        "20 to 50%": 0.0,
+        "Bottom 50%": 0.0
+       }
+      },
+      "spec_defaults": {
+       "ndcg": {
+        "mean": 0.046545272265040336,
+        "low": 0.009918745990968184,
+        "high": 0.09309054453008067
+       },
+       "recall": {
+        "mean": 0.012212209141826524,
+        "low": 0.0012987012987012987,
+        "high": 0.02794876356520192
+       },
+       "hit_rate": {
+        "mean": 0.2857142857142857,
+        "low": 0.07142857142857142,
+        "high": 0.5017857142856883
+       },
+       "diversity": {
+        "mean": 0.4040541776588985,
+        "low": 0.39331063915576253,
+        "high": 0.4149292910737651
+       },
+       "novelty": {
+        "mean": 11.038320964926172,
+        "low": 10.823765719278313,
+        "high": 11.230179333048143
+       },
+       "tail_share": {
+        "mean": 0.0071428571428571435,
+        "low": 0.0,
+        "high": 0.021428571428571432
+       },
+       "coverage": 0.00935374149659864,
+       "exposure": {
+        "Top 1%": 0.04285714285714286,
+        "1 to 5%": 0.35,
+        "5 to 20%": 0.6,
+        "20 to 50%": 0.007142857142857143,
+        "Bottom 50%": 0.0
+       }
+      },
+      "ppr_only": {
+       "ndcg": {
+        "mean": 0.0413315597402776,
+        "low": 0.009918745990968184,
+        "high": 0.07969645837163024
+       },
+       "recall": {
+        "mean": 0.01092496682473519,
+        "low": 0.0012987012987012987,
+        "high": 0.023003034333933716
+       },
+       "hit_rate": {
+        "mean": 0.2857142857142857,
+        "low": 0.07142857142857142,
+        "high": 0.5
+       },
+       "diversity": {
+        "mean": 0.38257244655064176,
+        "low": 0.3631284035742283,
+        "high": 0.4041224048605987
+       },
+       "novelty": {
+        "mean": 13.801300043486737,
+        "low": 13.464294945815396,
+        "high": 14.110825812005809
+       },
+       "tail_share": {
+        "mean": 0.7857142857142857,
+        "low": 0.7071428571428572,
+        "high": 0.8571428571428573
+       },
+       "coverage": 0.013321995464852607,
+       "exposure": {
+        "Top 1%": 0.014285714285714285,
+        "1 to 5%": 0.07857142857142857,
+        "5 to 20%": 0.12142857142857143,
+        "20 to 50%": 0.2785714285714286,
+        "Bottom 50%": 0.5071428571428571
+       }
+      },
+      "no_graph": {
+       "ndcg": {
+        "mean": 0.2509003342529465,
+        "low": 0.10242447868826397,
+        "high": 0.41794472147885736
+       },
+       "recall": {
+        "mean": 0.11555978949893515,
+        "low": 0.024894016468457708,
+        "high": 0.26159617985899225
+       },
+       "hit_rate": {
+        "mean": 0.5714285714285714,
+        "low": 0.2857142857142857,
+        "high": 0.7857142857142857
+       },
+       "diversity": {
+        "mean": 0.5208498899425779,
+        "low": 0.5049318486026355,
+        "high": 0.5376328004790204
+       },
+       "novelty": {
+        "mean": 8.870281842529062,
+        "low": 8.734974590919341,
+        "high": 9.011092939546177
+       },
+       "tail_share": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "coverage": 0.008078231292517007,
+       "exposure": {
+        "Top 1%": 0.85,
+        "1 to 5%": 0.15,
+        "5 to 20%": 0.0,
+        "20 to 50%": 0.0,
+        "Bottom 50%": 0.0
+       }
+      }
+     },
+     "differences": [
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "ndcg",
+       "mean": 0.14528983316891328,
+       "low": 0.05410574089494341,
+       "high": 0.24403428840002295,
+       "margin": 0.004654527226504034,
+       "verdict": "better"
+      },
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "recall",
+       "mean": 0.0958448860384664,
+       "low": 0.011641102028629065,
+       "high": 0.2422828258311133
+      },
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "hit_rate",
+       "mean": 0.2857142857142857,
+       "low": 0.07142857142857142,
+       "high": 0.5
+      },
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "diversity",
+       "mean": 0.07940489053726196,
+       "low": 0.06605180954294546,
+       "high": 0.09312653376587798
+      },
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "novelty",
+       "mean": -1.3795257070050648,
+       "low": -1.5529597219150355,
+       "high": -1.204540490347296
+      },
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "tail_share",
+       "mean": -0.0071428571428571435,
+       "low": -0.021428571428571432,
+       "high": 0.0
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "ndcg",
+       "mean": 0.15050354569367605,
+       "low": 0.057779992119467216,
+       "high": 0.25299103643103443,
+       "margin": 0.00413315597402776,
+       "verdict": "better"
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "recall",
+       "mean": 0.09713212835555773,
+       "low": 0.009161477791614778,
+       "high": 0.24548191272329203
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "hit_rate",
+       "mean": 0.2857142857142857,
+       "low": 0.07142857142857142,
+       "high": 0.5
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "diversity",
+       "mean": 0.10088662164551872,
+       "low": 0.0776285918695586,
+       "high": 0.126947183907032
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "novelty",
+       "mean": -4.14250478556563,
+       "low": -4.4078458687104805,
+       "high": -3.8646998838324413
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "tail_share",
+       "mean": -0.7857142857142857,
+       "low": -0.8571428571428573,
+       "high": -0.7071428571428572
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "ndcg",
+       "mean": -0.05906522881899284,
+       "low": -0.14843140279458705,
+       "high": 0.01217288058903356,
+       "margin": 0.02509003342529465,
+       "verdict": "inconclusive"
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "recall",
+       "mean": -0.007502694318642216,
+       "low": -0.0180458973797349,
+       "high": 0.0015197568389057749
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "hit_rate",
+       "mean": 0.0,
+       "low": 0.0,
+       "high": 0.0
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "diversity",
+       "mean": -0.03739082174641745,
+       "low": -0.053962930238672664,
+       "high": -0.01971311420202256
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "novelty",
+       "mean": 0.7885134153920453,
+       "low": 0.6635859170362499,
+       "high": 0.9161801092086254
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "tail_share",
+       "mean": 0.0,
+       "low": 0.0,
+       "high": 0.0
+      }
+     ]
+    },
+    "new": {
+     "people": 91,
+     "targets": 5555,
+     "median_targets": 31.0,
+     "median_seeds": 5.0,
+     "methods": {
+      "graph": {
+       "ndcg": {
+        "mean": 0.3293641980327915,
+        "low": 0.2791555350235048,
+        "high": 0.3810226301116304
+       },
+       "recall": {
+        "mean": 0.0922628347569712,
+        "low": 0.07338789088226688,
+        "high": 0.11277965516767417
+       },
+       "hit_rate": {
+        "mean": 0.8461538461538461,
+        "low": 0.7692307692307693,
+        "high": 0.9120879120879121
+       },
+       "diversity": {
+        "mean": 0.4705765705842238,
+        "low": 0.46339823555324106,
+        "high": 0.47743275770610505
+       },
+       "novelty": {
+        "mean": 9.165013767788654,
+        "low": 9.03558268885663,
+        "high": 9.30311443687419
+       },
+       "tail_share": {
+        "mean": 0.004395604395604396,
+        "low": 0.0,
+        "high": 0.009890109890109891
+       },
+       "coverage": 0.025935374149659865,
+       "exposure": {
+        "Top 1%": 0.6681318681318681,
+        "1 to 5%": 0.25934065934065936,
+        "5 to 20%": 0.06813186813186813,
+        "20 to 50%": 0.004395604395604396,
+        "Bottom 50%": 0.0
+       }
+      },
+      "spec_defaults": {
+       "ndcg": {
+        "mean": 0.25747523573476544,
+        "low": 0.212615974365365,
+        "high": 0.3036830687644139
+       },
+       "recall": {
+        "mean": 0.06410397583285622,
+        "low": 0.0497577982695325,
+        "high": 0.07997412594237288
+       },
+       "hit_rate": {
+        "mean": 0.7582417582417582,
+        "low": 0.6703296703296703,
+        "high": 0.8461538461538461
+       },
+       "diversity": {
+        "mean": 0.419425769166632,
+        "low": 0.41243388914799956,
+        "high": 0.4264071441449962
+       },
+       "novelty": {
+        "mean": 10.043232051863836,
+        "low": 9.896537148324065,
+        "high": 10.194501770947921
+       },
+       "tail_share": {
+        "mean": 0.02087912087912088,
+        "low": 0.008791208791208791,
+        "high": 0.035164835164835165
+       },
+       "coverage": 0.035856009070294785,
+       "exposure": {
+        "Top 1%": 0.2989010989010989,
+        "1 to 5%": 0.4604395604395604,
+        "5 to 20%": 0.21978021978021978,
+        "20 to 50%": 0.020879120879120878,
+        "Bottom 50%": 0.0
+       }
+      },
+      "ppr_only": {
+       "ndcg": {
+        "mean": 0.11717690461589503,
+        "low": 0.08774734861131134,
+        "high": 0.14907908700808775
+       },
+       "recall": {
+        "mean": 0.029959482916300992,
+        "low": 0.02063108356014527,
+        "high": 0.04022808371448763
+       },
+       "hit_rate": {
+        "mean": 0.5384615384615384,
+        "low": 0.4392857142857145,
+        "high": 0.6373626373626373
+       },
+       "diversity": {
+        "mean": 0.39122524857521057,
+        "low": 0.378962728020909,
+        "high": 0.40326730083305756
+       },
+       "novelty": {
+        "mean": 12.334254950481254,
+        "low": 12.102179438533542,
+        "high": 12.568312213331069
+       },
+       "tail_share": {
+        "mean": 0.4351648351648352,
+        "low": 0.3813186813186813,
+        "high": 0.4901098901098902
+       },
+       "coverage": 0.05257936507936508,
+       "exposure": {
+        "Top 1%": 0.1021978021978022,
+        "1 to 5%": 0.17142857142857143,
+        "5 to 20%": 0.29120879120879123,
+        "20 to 50%": 0.18461538461538463,
+        "Bottom 50%": 0.25054945054945055
+       }
+      },
+      "no_graph": {
+       "ndcg": {
+        "mean": 0.3372745292236121,
+        "low": 0.28716993551072273,
+        "high": 0.3880517396495463
+       },
+       "recall": {
+        "mean": 0.09761003101153642,
+        "low": 0.07792464027508628,
+        "high": 0.12001175416014
+       },
+       "hit_rate": {
+        "mean": 0.8681318681318682,
+        "low": 0.7912087912087912,
+        "high": 0.9340659340659341
+       },
+       "diversity": {
+        "mean": 0.49695543502713296,
+        "low": 0.49120297606338514,
+        "high": 0.502563203052505
+       },
+       "novelty": {
+        "mean": 8.730859455289846,
+        "low": 8.62844782293376,
+        "high": 8.845304755524538
+       },
+       "tail_share": {
+        "mean": 0.002197802197802198,
+        "low": 0.0,
+        "high": 0.006593406593406594
+       },
+       "coverage": 0.015873015873015872,
+       "exposure": {
+        "Top 1%": 0.8681318681318682,
+        "1 to 5%": 0.1054945054945055,
+        "5 to 20%": 0.024175824175824177,
+        "20 to 50%": 0.002197802197802198,
+        "Bottom 50%": 0.0
+       }
+      }
+     },
+     "differences": [
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "ndcg",
+       "mean": 0.071888962298026,
+       "low": 0.04389367342100875,
+       "high": 0.10028992384825923,
+       "margin": 0.025747523573476545,
+       "verdict": "better"
+      },
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "recall",
+       "mean": 0.02815885892411498,
+       "low": 0.016164888981732167,
+       "high": 0.04168878923031952
+      },
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "hit_rate",
+       "mean": 0.08791208791208792,
+       "low": 0.0,
+       "high": 0.17582417582417584
+      },
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "diversity",
+       "mean": 0.05115080141759181,
+       "low": 0.04440536959976941,
+       "high": 0.057945711845225026
+      },
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "novelty",
+       "mean": -0.8782182840751824,
+       "low": -0.9445365255346417,
+       "high": -0.8134374112252883
+      },
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "tail_share",
+       "mean": -0.016483516483516484,
+       "low": -0.028571428571428574,
+       "high": -0.006593406593406593
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "ndcg",
+       "mean": 0.2121872934168964,
+       "low": 0.17303500406821182,
+       "high": 0.2535125775539604,
+       "margin": 0.011717690461589504,
+       "verdict": "better"
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "recall",
+       "mean": 0.06230335184067023,
+       "low": 0.04627817048835563,
+       "high": 0.08048767432097303
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "hit_rate",
+       "mean": 0.3076923076923077,
+       "low": 0.21978021978021978,
+       "high": 0.4065934065934066
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "diversity",
+       "mean": 0.07935132200901325,
+       "low": 0.06777250280419549,
+       "high": 0.09117273831596741
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "novelty",
+       "mean": -3.169241182692603,
+       "low": -3.35848808552198,
+       "high": -2.9803288830354724
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "tail_share",
+       "mean": -0.4307692307692308,
+       "low": -0.4846153846153846,
+       "high": -0.378021978021978
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "ndcg",
+       "mean": -0.0079103311908206,
+       "low": -0.03950517099736632,
+       "high": 0.020868755135915223,
+       "margin": 0.03372745292236121,
+       "verdict": "inconclusive"
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "recall",
+       "mean": -0.005347196254565216,
+       "low": -0.017757856862722528,
+       "high": 0.008019787611870976
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "hit_rate",
+       "mean": -0.02197802197802198,
+       "low": -0.08791208791208792,
+       "high": 0.04395604395604396
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "diversity",
+       "mean": -0.026378864442909156,
+       "low": -0.03333452658338861,
+       "high": -0.01956452359701251
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "novelty",
+       "mean": 0.43415431249880787,
+       "low": 0.3654496426128967,
+       "high": 0.5082971734315026
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "tail_share",
+       "mean": 0.002197802197802198,
+       "low": -0.004395604395604396,
+       "high": 0.008791208791208791
+      }
+     ]
+    }
+   }
+  },
+  "test": {
+   "fitted_on": {
+    "ratings": 85710,
+    "likes": 42178,
+    "users": 544,
+    "catalog": 8187,
+    "films_with_tags": 1419,
+    "films_with_genres": 8181,
+    "last_rating": 1479542660,
+    "embedder": "all-MiniLM-L6-v2"
+   },
+   "cases": {
+    "users_in_window": 96,
+    "too_little_history": 0,
+    "too_few_likes": 0,
+    "no_later_likes": 1,
+    "window_likes": 6402,
+    "window_likes_outside_catalog": 963,
+    "eligible": 95,
+    "targets": 5109
+   },
+   "cohorts": {
+    "all": {
+     "people": 95,
+     "targets": 5109,
+     "median_targets": 22.0,
+     "median_seeds": 5.0,
+     "methods": {
+      "popularity": {
+       "ndcg": {
+        "mean": 0.21280928302267024,
+        "low": 0.16091714630747347,
+        "high": 0.2687897456319545
+       },
+       "recall": {
+        "mean": 0.057431800046554515,
+        "low": 0.038985072981619025,
+        "high": 0.07875496734160191
+       },
+       "hit_rate": {
+        "mean": 0.5789473684210527,
+        "low": 0.4842105263157895,
+        "high": 0.6736842105263158
+       },
+       "diversity": {
+        "mean": 0.49573581281461215,
+        "low": 0.4899235554745323,
+        "high": 0.5017535278514812
+       },
+       "novelty": {
+        "mean": 8.297875768839743,
+        "low": 8.241263475575867,
+        "high": 8.364958010594181
+       },
+       "tail_share": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "coverage": 0.008794430194210334,
+       "exposure": {
+        "Top 1%": 0.9821052631578947,
+        "1 to 5%": 0.017894736842105262,
+        "5 to 20%": 0.0,
+        "20 to 50%": 0.0,
+        "Bottom 50%": 0.0
+       }
+      },
+      "collaborative": {
+       "ndcg": {
+        "mean": 0.24905067783851026,
+        "low": 0.19592200970471402,
+        "high": 0.306261355484692
+       },
+       "recall": {
+        "mean": 0.06866608244113045,
+        "low": 0.050484446285258604,
+        "high": 0.08956369585362253
+       },
+       "hit_rate": {
+        "mean": 0.6736842105263158,
+        "low": 0.5789473684210527,
+        "high": 0.7684210526315789
+       },
+       "diversity": {
+        "mean": 0.49453396859921905,
+        "low": 0.48746386712318973,
+        "high": 0.5015741009147544
+       },
+       "novelty": {
+        "mean": 8.716565963217706,
+        "low": 8.635327246596129,
+        "high": 8.808928059696928
+       },
+       "tail_share": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "coverage": 0.015268107976059606,
+       "exposure": {
+        "Top 1%": 0.9168421052631579,
+        "1 to 5%": 0.07684210526315789,
+        "5 to 20%": 0.00631578947368421,
+        "20 to 50%": 0.0,
+        "Bottom 50%": 0.0
+       }
+      },
+      "semantic": {
+       "ndcg": {
+        "mean": 0.10657959241983458,
+        "low": 0.07456635642921494,
+        "high": 0.1405441955587871
+       },
+       "recall": {
+        "mean": 0.025656602295541394,
+        "low": 0.015508905253459155,
+        "high": 0.037834788518826185
+       },
+       "hit_rate": {
+        "mean": 0.43157894736842106,
+        "low": 0.3263157894736842,
+        "high": 0.5263157894736842
+       },
+       "diversity": {
+        "mean": 0.3423707052281028,
+        "low": 0.33387704606118956,
+        "high": 0.3506795735578788
+       },
+       "novelty": {
+        "mean": 12.579179463085067,
+        "low": 12.27601856322418,
+        "high": 12.88161441046937
+       },
+       "tail_share": {
+        "mean": 0.4505263157894737,
+        "low": 0.38736842105263164,
+        "high": 0.5147368421052632
+       },
+       "coverage": 0.037498473189202394,
+       "exposure": {
+        "Top 1%": 0.1031578947368421,
+        "1 to 5%": 0.19894736842105262,
+        "5 to 20%": 0.24736842105263157,
+        "20 to 50%": 0.16842105263157894,
+        "Bottom 50%": 0.28210526315789475
+       }
+      },
+      "graph": {
+       "ndcg": {
+        "mean": 0.24102264620185263,
+        "low": 0.18797586005512126,
+        "high": 0.2965909270510693
+       },
+       "recall": {
+        "mean": 0.06609193087643118,
+        "low": 0.049989961278997234,
+        "high": 0.0841120448624467
+       },
+       "hit_rate": {
+        "mean": 0.6947368421052632,
+        "low": 0.6,
+        "high": 0.7894736842105263
+       },
+       "diversity": {
+        "mean": 0.4674347337923552,
+        "low": 0.46161464502152644,
+        "high": 0.47341193457967357
+       },
+       "novelty": {
+        "mean": 9.233392642078007,
+        "low": 9.106908445650706,
+        "high": 9.369771415864845
+       },
+       "tail_share": {
+        "mean": 0.0010526315789473684,
+        "low": 0.0,
+        "high": 0.0031578947368421056
+       },
+       "coverage": 0.023818248442652987,
+       "exposure": {
+        "Top 1%": 0.7221052631578947,
+        "1 to 5%": 0.2231578947368421,
+        "5 to 20%": 0.05368421052631579,
+        "20 to 50%": 0.0010526315789473684,
+        "Bottom 50%": 0.0
+       }
+      }
+     },
+     "differences": [
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "ndcg",
+       "mean": 0.028213363179182355,
+       "low": -0.016645593404296714,
+       "high": 0.07214428150978427,
+       "margin": 0.021280928302267025,
+       "verdict": "maintained"
+      },
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "recall",
+       "mean": 0.008660130829876673,
+       "low": -0.012795837182577048,
+       "high": 0.02894443372074972
+      },
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "hit_rate",
+       "mean": 0.11578947368421053,
+       "low": 0.031578947368421054,
+       "high": 0.21052631578947367
+      },
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "diversity",
+       "mean": -0.028301079022256953,
+       "low": -0.03579447850584984,
+       "high": -0.020707248449325564
+      },
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "novelty",
+       "mean": 0.9355168732382613,
+       "low": 0.8271691563395466,
+       "high": 1.0519757533151055
+      },
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "tail_share",
+       "mean": 0.0010526315789473684,
+       "low": 0.0,
+       "high": 0.0031578947368421056
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "ndcg",
+       "mean": -0.008028031636657652,
+       "low": -0.039344403195659045,
+       "high": 0.02191438447375849,
+       "margin": 0.02490506778385103,
+       "verdict": "inconclusive"
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "recall",
+       "mean": -0.002574151564699262,
+       "low": -0.01599138406601222,
+       "high": 0.011033088753838433
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "hit_rate",
+       "mean": 0.021052631578947368,
+       "low": -0.05263157894736842,
+       "high": 0.09473684210526316
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "diversity",
+       "mean": -0.027099234806863885,
+       "low": -0.03293126381541553,
+       "high": -0.02112700794088213
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "novelty",
+       "mean": 0.5168266788603,
+       "low": 0.4373583759398637,
+       "high": 0.6037955501040464
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "tail_share",
+       "mean": 0.0010526315789473684,
+       "low": 0.0,
+       "high": 0.0031578947368421056
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "ndcg",
+       "mean": 0.134443053782018,
+       "low": 0.09689037583164242,
+       "high": 0.17383882489442995,
+       "margin": 0.01065795924198346,
+       "verdict": "better"
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "recall",
+       "mean": 0.04043532858088979,
+       "low": 0.02575004277736391,
+       "high": 0.0564089007374753
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "hit_rate",
+       "mean": 0.2631578947368421,
+       "low": 0.15789473684210525,
+       "high": 0.3684210526315789
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "diversity",
+       "mean": 0.12506402856425236,
+       "low": 0.1151513851002643,
+       "high": 0.135516331148775
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "novelty",
+       "mean": -3.345786821007059,
+       "low": -3.5721158872759355,
+       "high": -3.1179743953599197
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "tail_share",
+       "mean": -0.44947368421052636,
+       "low": -0.5136842105263157,
+       "high": -0.3863157894736842
+      }
+     ]
+    },
+    "returning": {
+     "people": 29,
+     "targets": 1125,
+     "median_targets": 14.0,
+     "median_seeds": 154.0,
+     "methods": {
+      "popularity": {
+       "ndcg": {
+        "mean": 0.13285538113575182,
+        "low": 0.05137713148009819,
+        "high": 0.2263297214767243
+       },
+       "recall": {
+        "mean": 0.05014512394814664,
+        "low": 0.011133610777386905,
+        "high": 0.1012539027158209
+       },
+       "hit_rate": {
+        "mean": 0.3448275862068966,
+        "low": 0.1724137931034483,
+        "high": 0.5172413793103449
+       },
+       "diversity": {
+        "mean": 0.5117269106980028,
+        "low": 0.4982580563631551,
+        "high": 0.5255792406869346
+       },
+       "novelty": {
+        "mean": 8.551956696598292,
+        "low": 8.399006588626365,
+        "high": 8.737199269918657
+       },
+       "tail_share": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "coverage": 0.008794430194210334,
+       "exposure": {
+        "Top 1%": 0.9413793103448276,
+        "1 to 5%": 0.05862068965517241,
+        "5 to 20%": 0.0,
+        "20 to 50%": 0.0,
+        "Bottom 50%": 0.0
+       }
+      },
+      "collaborative": {
+       "ndcg": {
+        "mean": 0.13028076569610555,
+        "low": 0.05253391671667644,
+        "high": 0.22478157485965025
+       },
+       "recall": {
+        "mean": 0.042890386744728455,
+        "low": 0.014391531026275337,
+        "high": 0.07951430034247921
+       },
+       "hit_rate": {
+        "mean": 0.3448275862068966,
+        "low": 0.1724137931034483,
+        "high": 0.5172413793103449
+       },
+       "diversity": {
+        "mean": 0.5161354839801788,
+        "low": 0.5026877249109334,
+        "high": 0.5299739138833408
+       },
+       "novelty": {
+        "mean": 8.91994248129722,
+        "low": 8.77598874362402,
+        "high": 9.088643577093166
+       },
+       "tail_share": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "coverage": 0.010993037742762916,
+       "exposure": {
+        "Top 1%": 0.8551724137931035,
+        "1 to 5%": 0.13793103448275862,
+        "5 to 20%": 0.006896551724137931,
+        "20 to 50%": 0.0,
+        "Bottom 50%": 0.0
+       }
+      },
+      "semantic": {
+       "ndcg": {
+        "mean": 0.03511843162971992,
+        "low": 0.005988505908551442,
+        "high": 0.07299761269267856
+       },
+       "recall": {
+        "mean": 0.009901791264695876,
+        "low": 0.0006907248286558631,
+        "high": 0.02397927695012759
+       },
+       "hit_rate": {
+        "mean": 0.1724137931034483,
+        "low": 0.034482758620689655,
+        "high": 0.3103448275862069
+       },
+       "diversity": {
+        "mean": 0.3178448594849685,
+        "low": 0.30334137112929904,
+        "high": 0.3326009172303923
+       },
+       "novelty": {
+        "mean": 13.767808192026001,
+        "low": 13.30175866793644,
+        "high": 14.16563272481102
+       },
+       "tail_share": {
+        "mean": 0.7206896551724136,
+        "low": 0.6241379310344827,
+        "high": 0.8068965517241378
+       },
+       "coverage": 0.015390252839868083,
+       "exposure": {
+        "Top 1%": 0.03103448275862069,
+        "1 to 5%": 0.1206896551724138,
+        "5 to 20%": 0.12758620689655173,
+        "20 to 50%": 0.23103448275862068,
+        "Bottom 50%": 0.4896551724137931
+       }
+      },
+      "graph": {
+       "ndcg": {
+        "mean": 0.12266456419578177,
+        "low": 0.048814944965500186,
+        "high": 0.21321159231401107
+       },
+       "recall": {
+        "mean": 0.03238272060573388,
+        "low": 0.009228749415435592,
+        "high": 0.06169059245837321
+       },
+       "hit_rate": {
+        "mean": 0.3448275862068966,
+        "low": 0.1724137931034483,
+        "high": 0.5172413793103449
+       },
+       "diversity": {
+        "mean": 0.472139440733811,
+        "low": 0.46200347404027803,
+        "high": 0.48299230681411154
+       },
+       "novelty": {
+        "mean": 9.748585423402373,
+        "low": 9.542247046537161,
+        "high": 9.971879694743137
+       },
+       "tail_share": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "coverage": 0.015268107976059606,
+       "exposure": {
+        "Top 1%": 0.496551724137931,
+        "1 to 5%": 0.40344827586206894,
+        "5 to 20%": 0.1,
+        "20 to 50%": 0.0,
+        "Bottom 50%": 0.0
+       }
+      }
+     },
+     "differences": [
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "ndcg",
+       "mean": -0.010190816939970074,
+       "low": -0.09756898288920873,
+       "high": 0.06784611834570921,
+       "margin": 0.013285538113575183,
+       "verdict": "inconclusive"
+      },
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "recall",
+       "mean": -0.017762403342412744,
+       "low": -0.06539364442386292,
+       "high": 0.022237649210218115
+      },
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "hit_rate",
+       "mean": 0.0,
+       "low": -0.1724137931034483,
+       "high": 0.1724137931034483
+      },
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "diversity",
+       "mean": -0.03958746996419183,
+       "low": -0.054993933567713045,
+       "high": -0.02325841558390651
+      },
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "novelty",
+       "mean": 1.1966287268040812,
+       "low": 1.041486647809841,
+       "high": 1.3633121812732072
+      },
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "tail_share",
+       "mean": 0.0,
+       "low": 0.0,
+       "high": 0.0
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "ndcg",
+       "mean": -0.00761620150032383,
+       "low": -0.07275434812594035,
+       "high": 0.044059106775173426,
+       "margin": 0.013028076569610556,
+       "verdict": "inconclusive"
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "recall",
+       "mean": -0.010507666138994565,
+       "low": -0.02931030489289614,
+       "high": 0.004803513421860497
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "hit_rate",
+       "mean": 0.0,
+       "low": -0.13793103448275862,
+       "high": 0.13793103448275862
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "diversity",
+       "mean": -0.04399604324636788,
+       "low": -0.055503891151526874,
+       "high": -0.03209278496174977
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "novelty",
+       "mean": 0.8286429421051543,
+       "low": 0.6949527290767679,
+       "high": 0.9728691036147177
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "tail_share",
+       "mean": 0.0,
+       "low": 0.0,
+       "high": 0.0
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "ndcg",
+       "mean": 0.08754613256606184,
+       "low": 0.02861987892825151,
+       "high": 0.16252317444351935,
+       "margin": 0.0035118431629719924,
+       "verdict": "better"
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "recall",
+       "mean": 0.022480929341038007,
+       "low": 0.0034516111815104523,
+       "high": 0.046513927687079154
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "hit_rate",
+       "mean": 0.1724137931034483,
+       "low": 0.0,
+       "high": 0.3448275862068966
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "diversity",
+       "mean": 0.15429458124884243,
+       "low": 0.13648772871699827,
+       "high": 0.17310903085203005
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "novelty",
+       "mean": -4.019222768623627,
+       "low": -4.336857033527108,
+       "high": -3.6599439873015105
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "tail_share",
+       "mean": -0.7206896551724136,
+       "low": -0.8068965517241378,
+       "high": -0.6241379310344827
+      }
+     ]
+    },
+    "new": {
+     "people": 66,
+     "targets": 3984,
+     "median_targets": 27.0,
+     "median_seeds": 5.0,
+     "methods": {
+      "popularity": {
+       "ndcg": {
+        "mean": 0.24794054294267984,
+        "low": 0.18420350796308713,
+        "high": 0.3137775054053632
+       },
+       "recall": {
+        "mean": 0.06063352136252161,
+        "low": 0.04164861196958277,
+        "high": 0.0822136252814303
+       },
+       "hit_rate": {
+        "mean": 0.6818181818181818,
+        "low": 0.5606060606060606,
+        "high": 0.7878787878787878
+       },
+       "diversity": {
+        "mean": 0.488709421320395,
+        "low": 0.48354329825802284,
+        "high": 0.4940520572730086
+       },
+       "novelty": {
+        "mean": 8.186234149067051,
+        "low": 8.172370835686147,
+        "high": 8.200704535548285
+       },
+       "tail_share": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "coverage": 0.0019543178209356295,
+       "exposure": {
+        "Top 1%": 1.0,
+        "1 to 5%": 0.0,
+        "5 to 20%": 0.0,
+        "20 to 50%": 0.0,
+        "Bottom 50%": 0.0
+       }
+      },
+      "collaborative": {
+       "ndcg": {
+        "mean": 0.30123745741623353,
+        "low": 0.23701620470143828,
+        "high": 0.3671704643177422
+       },
+       "recall": {
+        "mean": 0.07999176691379195,
+        "low": 0.05825480383286811,
+        "high": 0.10579092288801113
+       },
+       "hit_rate": {
+        "mean": 0.8181818181818182,
+        "low": 0.7121212121212122,
+        "high": 0.9090909090909091
+       },
+       "diversity": {
+        "mean": 0.4850423936591004,
+        "low": 0.4779165882955898,
+        "high": 0.4922364491404909
+       },
+       "novelty": {
+        "mean": 8.627203553758525,
+        "low": 8.537489123586717,
+        "high": 8.731881605739948
+       },
+       "tail_share": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "coverage": 0.010993037742762916,
+       "exposure": {
+        "Top 1%": 0.943939393939394,
+        "1 to 5%": 0.05,
+        "5 to 20%": 0.006060606060606061,
+        "20 to 50%": 0.0,
+        "Bottom 50%": 0.0
+       }
+      },
+      "semantic": {
+       "ndcg": {
+        "mean": 0.1379791933730668,
+        "low": 0.09574192392991283,
+        "high": 0.182257785374379
+       },
+       "recall": {
+        "mean": 0.0325791707787917,
+        "low": 0.019232067425079515,
+        "high": 0.04900475832192453
+       },
+       "hit_rate": {
+        "mean": 0.5454545454545454,
+        "low": 0.42424242424242425,
+        "high": 0.6666666666666666
+       },
+       "diversity": {
+        "mean": 0.3531472132061467,
+        "low": 0.34344695589759133,
+        "high": 0.36228379905223845
+       },
+       "novelty": {
+        "mean": 12.056903203398894,
+        "low": 11.744658354025148,
+        "high": 12.371092963108966
+       },
+       "tail_share": {
+        "mean": 0.33181818181818185,
+        "low": 0.2681818181818182,
+        "high": 0.39848484848484844
+       },
+       "coverage": 0.030414071088310738,
+       "exposure": {
+        "Top 1%": 0.13484848484848486,
+        "1 to 5%": 0.23333333333333334,
+        "5 to 20%": 0.3,
+        "20 to 50%": 0.1409090909090909,
+        "Bottom 50%": 0.19090909090909092
+       }
+      },
+      "graph": {
+       "ndcg": {
+        "mean": 0.29302847011361105,
+        "low": 0.22895788203363351,
+        "high": 0.3603839342987655
+       },
+       "recall": {
+        "mean": 0.08090355357113152,
+        "low": 0.06110099294870614,
+        "high": 0.10293165113878448
+       },
+       "hit_rate": {
+        "mean": 0.8484848484848485,
+        "low": 0.7575757575757576,
+        "high": 0.9242424242424242
+       },
+       "diversity": {
+        "mean": 0.4653675140756549,
+        "low": 0.45831528215697315,
+        "high": 0.4724425392620491
+       },
+       "novelty": {
+        "mean": 9.007020056344574,
+        "low": 8.884590000442632,
+        "high": 9.142786406185186
+       },
+       "tail_share": {
+        "mean": 0.0015151515151515152,
+        "low": 0.0,
+        "high": 0.004545454545454546
+       },
+       "coverage": 0.016245266886527422,
+       "exposure": {
+        "Top 1%": 0.8212121212121212,
+        "1 to 5%": 0.14393939393939395,
+        "5 to 20%": 0.03333333333333333,
+        "20 to 50%": 0.0015151515151515152,
+        "Bottom 50%": 0.0
+       }
+      }
+     },
+     "differences": [
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "ndcg",
+       "mean": 0.045087927170931144,
+       "low": -0.006513686034675742,
+       "high": 0.09680253044118514,
+       "margin": 0.024794054294267984,
+       "verdict": "maintained"
+      },
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "recall",
+       "mean": 0.0202700322086099,
+       "low": -0.0010485603793933436,
+       "high": 0.04362778261649195
+      },
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "hit_rate",
+       "mean": 0.16666666666666666,
+       "low": 0.07575757575757576,
+       "high": 0.2727272727272727
+      },
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "diversity",
+       "mean": -0.023341907244740112,
+       "low": -0.03108026937327602,
+       "high": -0.015257585330894498
+      },
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "novelty",
+       "mean": 0.8207859072775219,
+       "low": 0.6909352161283792,
+       "high": 0.9645163233719694
+      },
+      {
+       "method": "graph",
+       "other": "popularity",
+       "metric": "tail_share",
+       "mean": 0.0015151515151515152,
+       "low": 0.0,
+       "high": 0.004545454545454546
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "ndcg",
+       "mean": -0.008208987302622515,
+       "low": -0.04385432655055698,
+       "high": 0.027607148878702036,
+       "margin": 0.030123745741623353,
+       "verdict": "inconclusive"
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "recall",
+       "mean": 0.0009117866573395835,
+       "low": -0.016336379699980044,
+       "high": 0.019041531938997016
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "hit_rate",
+       "mean": 0.030303030303030304,
+       "low": -0.06060606060606061,
+       "high": 0.12121212121212122
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "diversity",
+       "mean": -0.01967487958344546,
+       "low": -0.02574610434698336,
+       "high": -0.013694950035124115
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "novelty",
+       "mean": 0.3798165025860457,
+       "low": 0.30184510137530624,
+       "high": 0.47025448851823054
+      },
+      {
+       "method": "graph",
+       "other": "collaborative",
+       "metric": "tail_share",
+       "mean": 0.0015151515151515152,
+       "low": 0.0,
+       "high": 0.004545454545454546
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "ndcg",
+       "mean": 0.15504927674054422,
+       "low": 0.10967964530345019,
+       "high": 0.19896545805835678,
+       "margin": 0.013797919337306681,
+       "verdict": "better"
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "recall",
+       "mean": 0.048324382792339804,
+       "low": 0.02932022307246469,
+       "high": 0.06846201479503695
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "hit_rate",
+       "mean": 0.30303030303030304,
+       "low": 0.18181818181818182,
+       "high": 0.42424242424242425
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "diversity",
+       "mean": 0.11222030086950822,
+       "low": 0.10131799532382776,
+       "high": 0.12332050436825463
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "novelty",
+       "mean": -3.0498831470543246,
+       "low": -3.314385257573119,
+       "high": -2.796552235159036
+      },
+      {
+       "method": "graph",
+       "other": "semantic",
+       "metric": "tail_share",
+       "mean": -0.3303030303030304,
+       "low": -0.3954545454545455,
+       "high": -0.26666666666666666
+      }
+     ]
+    }
+   },
+   "ablation": {
+    "all": {
+     "people": 95,
+     "targets": 5109,
+     "median_targets": 22.0,
+     "median_seeds": 5.0,
+     "methods": {
+      "graph": {
+       "ndcg": {
+        "mean": 0.24102264620185263,
+        "low": 0.18797586005512126,
+        "high": 0.2965909270510693
+       },
+       "recall": {
+        "mean": 0.06609193087643118,
+        "low": 0.049989961278997234,
+        "high": 0.0841120448624467
+       },
+       "hit_rate": {
+        "mean": 0.6947368421052632,
+        "low": 0.6,
+        "high": 0.7894736842105263
+       },
+       "diversity": {
+        "mean": 0.4674347337923552,
+        "low": 0.46161464502152644,
+        "high": 0.47341193457967357
+       },
+       "novelty": {
+        "mean": 9.233392642078007,
+        "low": 9.106908445650706,
+        "high": 9.369771415864845
+       },
+       "tail_share": {
+        "mean": 0.0010526315789473684,
+        "low": 0.0,
+        "high": 0.0031578947368421056
+       },
+       "coverage": 0.023818248442652987,
+       "exposure": {
+        "Top 1%": 0.7221052631578947,
+        "1 to 5%": 0.2231578947368421,
+        "5 to 20%": 0.05368421052631579,
+        "20 to 50%": 0.0010526315789473684,
+        "Bottom 50%": 0.0
+       }
+      },
+      "spec_defaults": {
+       "ndcg": {
+        "mean": 0.21433528853942693,
+        "low": 0.16324639030437718,
+        "high": 0.2670730387936782
+       },
+       "recall": {
+        "mean": 0.06017604300195836,
+        "low": 0.04372175568360219,
+        "high": 0.07994520614977792
+       },
+       "hit_rate": {
+        "mean": 0.6631578947368421,
+        "low": 0.5684210526315789,
+        "high": 0.7578947368421053
+       },
+       "diversity": {
+        "mean": 0.41164928360989217,
+        "low": 0.4054258733203536,
+        "high": 0.4178721853933836
+       },
+       "novelty": {
+        "mean": 10.1683387492674,
+        "low": 9.977898026987358,
+        "high": 10.365086208853283
+       },
+       "tail_share": {
+        "mean": 0.028421052631578944,
+        "low": 0.013684210526315792,
+        "high": 0.04526315789473684
+       },
+       "coverage": 0.028948332722609015,
+       "exposure": {
+        "Top 1%": 0.37894736842105264,
+        "1 to 5%": 0.37157894736842106,
+        "5 to 20%": 0.22105263157894736,
+        "20 to 50%": 0.028421052631578948,
+        "Bottom 50%": 0.0
+       }
+      },
+      "ppr_only": {
+       "ndcg": {
+        "mean": 0.09408985499237037,
+        "low": 0.06468038504592787,
+        "high": 0.12597883167917762
+       },
+       "recall": {
+        "mean": 0.027622166815254857,
+        "low": 0.015863068412308903,
+        "high": 0.04165151359250337
+       },
+       "hit_rate": {
+        "mean": 0.4105263157894737,
+        "low": 0.3157894736842105,
+        "high": 0.5052631578947369
+       },
+       "diversity": {
+        "mean": 0.3786075221864801,
+        "low": 0.36744987414071434,
+        "high": 0.38995454915260014
+       },
+       "novelty": {
+        "mean": 12.88069884272979,
+        "low": 12.64668664993296,
+        "high": 13.112512661776844
+       },
+       "tail_share": {
+        "mean": 0.5084210526315789,
+        "low": 0.45473684210526316,
+        "high": 0.5642105263157894
+       },
+       "coverage": 0.042017833150116035,
+       "exposure": {
+        "Top 1%": 0.08105263157894736,
+        "1 to 5%": 0.17473684210526316,
+        "5 to 20%": 0.23578947368421052,
+        "20 to 50%": 0.19789473684210526,
+        "Bottom 50%": 0.3105263157894737
+       }
+      },
+      "no_graph": {
+       "ndcg": {
+        "mean": 0.24905067783851026,
+        "low": 0.19592200970471402,
+        "high": 0.306261355484692
+       },
+       "recall": {
+        "mean": 0.06866608244113045,
+        "low": 0.050484446285258604,
+        "high": 0.08956369585362253
+       },
+       "hit_rate": {
+        "mean": 0.6736842105263158,
+        "low": 0.5789473684210527,
+        "high": 0.7684210526315789
+       },
+       "diversity": {
+        "mean": 0.49453396859921905,
+        "low": 0.48746386712318973,
+        "high": 0.5015741009147544
+       },
+       "novelty": {
+        "mean": 8.716565963217706,
+        "low": 8.635327246596129,
+        "high": 8.808928059696928
+       },
+       "tail_share": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "coverage": 0.015268107976059606,
+       "exposure": {
+        "Top 1%": 0.9168421052631579,
+        "1 to 5%": 0.07684210526315789,
+        "5 to 20%": 0.00631578947368421,
+        "20 to 50%": 0.0,
+        "Bottom 50%": 0.0
+       }
+      }
+     },
+     "differences": [
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "ndcg",
+       "mean": 0.026687357662425727,
+       "low": 0.005163823122782655,
+       "high": 0.04842749149508861,
+       "margin": 0.021433528853942695,
+       "verdict": "better"
+      },
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "recall",
+       "mean": 0.005915887874472822,
+       "low": -0.0027351265174806907,
+       "high": 0.014561738759553617
+      },
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "hit_rate",
+       "mean": 0.031578947368421054,
+       "low": -0.042105263157894736,
+       "high": 0.10526315789473684
+      },
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "diversity",
+       "mean": 0.055785450182462996,
+       "low": 0.04900789378505004,
+       "high": 0.06296178395026608
+      },
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "novelty",
+       "mean": -0.9349461071893939,
+       "low": -1.0312095024942387,
+       "high": -0.8427906876050852
+      },
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "tail_share",
+       "mean": -0.027368421052631577,
+       "low": -0.0431578947368421,
+       "high": -0.013684210526315792
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "ndcg",
+       "mean": 0.14693279120948227,
+       "low": 0.10753724110281106,
+       "high": 0.18850982930458082,
+       "margin": 0.009408985499237037,
+       "verdict": "better"
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "recall",
+       "mean": 0.038469764061176324,
+       "low": 0.025399484071664608,
+       "high": 0.052814068494407354
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "hit_rate",
+       "mean": 0.28421052631578947,
+       "low": 0.18947368421052632,
+       "high": 0.3894736842105263
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "diversity",
+       "mean": 0.08882721160587512,
+       "low": 0.07670467947658739,
+       "high": 0.10096444662464292
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "novelty",
+       "mean": -3.6473062006517813,
+       "low": -3.8256835829582223,
+       "high": -3.465570172079468
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "tail_share",
+       "mean": -0.5073684210526316,
+       "low": -0.5631578947368421,
+       "high": -0.4536842105263158
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "ndcg",
+       "mean": -0.008028031636657652,
+       "low": -0.039344403195659045,
+       "high": 0.02191438447375849,
+       "margin": 0.02490506778385103,
+       "verdict": "inconclusive"
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "recall",
+       "mean": -0.002574151564699262,
+       "low": -0.01599138406601222,
+       "high": 0.011033088753838433
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "hit_rate",
+       "mean": 0.021052631578947368,
+       "low": -0.05263157894736842,
+       "high": 0.09473684210526316
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "diversity",
+       "mean": -0.027099234806863885,
+       "low": -0.03293126381541553,
+       "high": -0.02112700794088213
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "novelty",
+       "mean": 0.5168266788603,
+       "low": 0.4373583759398637,
+       "high": 0.6037955501040464
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "tail_share",
+       "mean": 0.0010526315789473684,
+       "low": 0.0,
+       "high": 0.0031578947368421056
+      }
+     ]
+    },
+    "returning": {
+     "people": 29,
+     "targets": 1125,
+     "median_targets": 14.0,
+     "median_seeds": 154.0,
+     "methods": {
+      "graph": {
+       "ndcg": {
+        "mean": 0.12266456419578177,
+        "low": 0.048814944965500186,
+        "high": 0.21321159231401107
+       },
+       "recall": {
+        "mean": 0.03238272060573388,
+        "low": 0.009228749415435592,
+        "high": 0.06169059245837321
+       },
+       "hit_rate": {
+        "mean": 0.3448275862068966,
+        "low": 0.1724137931034483,
+        "high": 0.5172413793103449
+       },
+       "diversity": {
+        "mean": 0.472139440733811,
+        "low": 0.46200347404027803,
+        "high": 0.48299230681411154
+       },
+       "novelty": {
+        "mean": 9.748585423402373,
+        "low": 9.542247046537161,
+        "high": 9.971879694743137
+       },
+       "tail_share": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "coverage": 0.015268107976059606,
+       "exposure": {
+        "Top 1%": 0.496551724137931,
+        "1 to 5%": 0.40344827586206894,
+        "5 to 20%": 0.1,
+        "20 to 50%": 0.0,
+        "Bottom 50%": 0.0
+       }
+      },
+      "spec_defaults": {
+       "ndcg": {
+        "mean": 0.10207783703831001,
+        "low": 0.03674665692244155,
+        "high": 0.18247275240525992
+       },
+       "recall": {
+        "mean": 0.03444353569713623,
+        "low": 0.011892019262212668,
+        "high": 0.06156025643498857
+       },
+       "hit_rate": {
+        "mean": 0.3448275862068966,
+        "low": 0.1724137931034483,
+        "high": 0.5172413793103449
+       },
+       "diversity": {
+        "mean": 0.39525037592854995,
+        "low": 0.38728020386449225,
+        "high": 0.40367424950517455
+       },
+       "novelty": {
+        "mean": 11.058732023472416,
+        "low": 10.75557299232455,
+        "high": 11.366388456900058
+       },
+       "tail_share": {
+        "mean": 0.06551724137931035,
+        "low": 0.03103448275862069,
+        "high": 0.10689655172413794
+       },
+       "coverage": 0.014657383657017223,
+       "exposure": {
+        "Top 1%": 0.1413793103448276,
+        "1 to 5%": 0.3689655172413793,
+        "5 to 20%": 0.4241379310344828,
+        "20 to 50%": 0.06551724137931035,
+        "Bottom 50%": 0.0
+       }
+      },
+      "ppr_only": {
+       "ndcg": {
+        "mean": 0.04009260337568031,
+        "low": 0.015551345623775796,
+        "high": 0.06873772129283774
+       },
+       "recall": {
+        "mean": 0.01939495489656178,
+        "low": 0.0043074174592197916,
+        "high": 0.04013784683460586
+       },
+       "hit_rate": {
+        "mean": 0.27586206896551724,
+        "low": 0.13793103448275862,
+        "high": 0.4482758620689655
+       },
+       "diversity": {
+        "mean": 0.3706592999655625,
+        "low": 0.3504916305172032,
+        "high": 0.3916486784815788
+       },
+       "novelty": {
+        "mean": 13.624275173775656,
+        "low": 13.211535872343182,
+        "high": 14.01941602439057
+       },
+       "tail_share": {
+        "mean": 0.6827586206896553,
+        "low": 0.5827586206896551,
+        "high": 0.7758620689655173
+       },
+       "coverage": 0.01832172957127153,
+       "exposure": {
+        "Top 1%": 0.05172413793103448,
+        "1 to 5%": 0.10689655172413794,
+        "5 to 20%": 0.15862068965517243,
+        "20 to 50%": 0.22413793103448276,
+        "Bottom 50%": 0.4586206896551724
+       }
+      },
+      "no_graph": {
+       "ndcg": {
+        "mean": 0.13028076569610555,
+        "low": 0.05253391671667644,
+        "high": 0.22478157485965025
+       },
+       "recall": {
+        "mean": 0.042890386744728455,
+        "low": 0.014391531026275337,
+        "high": 0.07951430034247921
+       },
+       "hit_rate": {
+        "mean": 0.3448275862068966,
+        "low": 0.1724137931034483,
+        "high": 0.5172413793103449
+       },
+       "diversity": {
+        "mean": 0.5161354839801788,
+        "low": 0.5026877249109334,
+        "high": 0.5299739138833408
+       },
+       "novelty": {
+        "mean": 8.91994248129722,
+        "low": 8.77598874362402,
+        "high": 9.088643577093166
+       },
+       "tail_share": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "coverage": 0.010993037742762916,
+       "exposure": {
+        "Top 1%": 0.8551724137931035,
+        "1 to 5%": 0.13793103448275862,
+        "5 to 20%": 0.006896551724137931,
+        "20 to 50%": 0.0,
+        "Bottom 50%": 0.0
+       }
+      }
+     },
+     "differences": [
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "ndcg",
+       "mean": 0.020586727157471726,
+       "low": -0.010771994079455616,
+       "high": 0.05408128959043016,
+       "margin": 0.010207783703831002,
+       "verdict": "inconclusive"
+      },
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "recall",
+       "mean": -0.0020608150914023424,
+       "low": -0.012761659345913369,
+       "high": 0.007723131863783705
+      },
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "hit_rate",
+       "mean": 0.0,
+       "low": -0.1724137931034483,
+       "high": 0.1724137931034483
+      },
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "diversity",
+       "mean": 0.07688906480526102,
+       "low": 0.06353220949912894,
+       "high": 0.09070299270338025
+      },
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "novelty",
+       "mean": -1.3101466000700408,
+       "low": -1.4802435776988854,
+       "high": -1.1415925919557017
+      },
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "tail_share",
+       "mean": -0.06551724137931035,
+       "low": -0.10689655172413794,
+       "high": -0.03103448275862069
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "ndcg",
+       "mean": 0.08257196082010143,
+       "low": 0.022716377953038724,
+       "high": 0.15409194114755606,
+       "margin": 0.004009260337568031,
+       "verdict": "better"
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "recall",
+       "mean": 0.012987765709172107,
+       "low": 0.0004292976667418694,
+       "high": 0.029423867174924324
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "hit_rate",
+       "mean": 0.06896551724137931,
+       "low": -0.06896551724137931,
+       "high": 0.20689655172413793
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "diversity",
+       "mean": 0.10148014076824846,
+       "low": 0.078888322464351,
+       "high": 0.12571650509690413
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "novelty",
+       "mean": -3.875689750373283,
+       "low": -4.16948631228771,
+       "high": -3.5771196621659755
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "tail_share",
+       "mean": -0.6827586206896553,
+       "low": -0.7758620689655173,
+       "high": -0.5827586206896551
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "ndcg",
+       "mean": -0.00761620150032383,
+       "low": -0.07275434812594035,
+       "high": 0.044059106775173426,
+       "margin": 0.013028076569610556,
+       "verdict": "inconclusive"
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "recall",
+       "mean": -0.010507666138994565,
+       "low": -0.02931030489289614,
+       "high": 0.004803513421860497
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "hit_rate",
+       "mean": 0.0,
+       "low": -0.13793103448275862,
+       "high": 0.13793103448275862
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "diversity",
+       "mean": -0.04399604324636788,
+       "low": -0.055503891151526874,
+       "high": -0.03209278496174977
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "novelty",
+       "mean": 0.8286429421051543,
+       "low": 0.6949527290767679,
+       "high": 0.9728691036147177
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "tail_share",
+       "mean": 0.0,
+       "low": 0.0,
+       "high": 0.0
+      }
+     ]
+    },
+    "new": {
+     "people": 66,
+     "targets": 3984,
+     "median_targets": 27.0,
+     "median_seeds": 5.0,
+     "methods": {
+      "graph": {
+       "ndcg": {
+        "mean": 0.29302847011361105,
+        "low": 0.22895788203363351,
+        "high": 0.3603839342987655
+       },
+       "recall": {
+        "mean": 0.08090355357113152,
+        "low": 0.06110099294870614,
+        "high": 0.10293165113878448
+       },
+       "hit_rate": {
+        "mean": 0.8484848484848485,
+        "low": 0.7575757575757576,
+        "high": 0.9242424242424242
+       },
+       "diversity": {
+        "mean": 0.4653675140756549,
+        "low": 0.45831528215697315,
+        "high": 0.4724425392620491
+       },
+       "novelty": {
+        "mean": 9.007020056344574,
+        "low": 8.884590000442632,
+        "high": 9.142786406185186
+       },
+       "tail_share": {
+        "mean": 0.0015151515151515152,
+        "low": 0.0,
+        "high": 0.004545454545454546
+       },
+       "coverage": 0.016245266886527422,
+       "exposure": {
+        "Top 1%": 0.8212121212121212,
+        "1 to 5%": 0.14393939393939395,
+        "5 to 20%": 0.03333333333333333,
+        "20 to 50%": 0.0015151515151515152,
+        "Bottom 50%": 0.0
+       }
+      },
+      "spec_defaults": {
+       "ndcg": {
+        "mean": 0.2636605323808267,
+        "low": 0.2008944724747132,
+        "high": 0.327897241822215
+       },
+       "recall": {
+        "mean": 0.07148275075710747,
+        "low": 0.05095977066907436,
+        "high": 0.09680345036443741
+       },
+       "hit_rate": {
+        "mean": 0.803030303030303,
+        "low": 0.696969696969697,
+        "high": 0.8939393939393939
+       },
+       "diversity": {
+        "mean": 0.4188548642577547,
+        "low": 0.41119842610575935,
+        "high": 0.42637220575953977
+       },
+       "novelty": {
+        "mean": 9.77710534090459,
+        "low": 9.604886671528108,
+        "high": 9.958807044320123
+       },
+       "tail_share": {
+        "mean": 0.012121212121212121,
+        "low": 0.0015151515151515152,
+        "high": 0.02727272727272728
+       },
+       "coverage": 0.022718944668376696,
+       "exposure": {
+        "Top 1%": 0.48333333333333334,
+        "1 to 5%": 0.37272727272727274,
+        "5 to 20%": 0.1318181818181818,
+        "20 to 50%": 0.012121212121212121,
+        "Bottom 50%": 0.0
+       }
+      },
+      "ppr_only": {
+       "ndcg": {
+        "mean": 0.11781592009667358,
+        "low": 0.07787458190637199,
+        "high": 0.16104814227672096
+       },
+       "recall": {
+        "mean": 0.031237153870438183,
+        "low": 0.01633869917817681,
+        "high": 0.049547405870060186
+       },
+       "hit_rate": {
+        "mean": 0.4696969696969697,
+        "low": 0.3484848484848485,
+        "high": 0.5909090909090909
+       },
+       "diversity": {
+        "mean": 0.3820999228593075,
+        "low": 0.3690083505303571,
+        "high": 0.39570302240776295
+       },
+       "novelty": {
+        "mean": 12.55397590939145,
+        "low": 12.303761360746376,
+        "high": 12.799081481825171
+       },
+       "tail_share": {
+        "mean": 0.4318181818181818,
+        "low": 0.37727272727272726,
+        "high": 0.4863636363636364
+       },
+       "coverage": 0.032368388909246364,
+       "exposure": {
+        "Top 1%": 0.09393939393939393,
+        "1 to 5%": 0.20454545454545456,
+        "5 to 20%": 0.2696969696969697,
+        "20 to 50%": 0.18636363636363637,
+        "Bottom 50%": 0.24545454545454545
+       }
+      },
+      "no_graph": {
+       "ndcg": {
+        "mean": 0.30123745741623353,
+        "low": 0.23701620470143828,
+        "high": 0.3671704643177422
+       },
+       "recall": {
+        "mean": 0.07999176691379195,
+        "low": 0.05825480383286811,
+        "high": 0.10579092288801113
+       },
+       "hit_rate": {
+        "mean": 0.8181818181818182,
+        "low": 0.7121212121212122,
+        "high": 0.9090909090909091
+       },
+       "diversity": {
+        "mean": 0.4850423936591004,
+        "low": 0.4779165882955898,
+        "high": 0.4922364491404909
+       },
+       "novelty": {
+        "mean": 8.627203553758525,
+        "low": 8.537489123586717,
+        "high": 8.731881605739948
+       },
+       "tail_share": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "coverage": 0.010993037742762916,
+       "exposure": {
+        "Top 1%": 0.943939393939394,
+        "1 to 5%": 0.05,
+        "5 to 20%": 0.006060606060606061,
+        "20 to 50%": 0.0,
+        "Bottom 50%": 0.0
+       }
+      }
+     },
+     "differences": [
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "ndcg",
+       "mean": 0.029367937732784313,
+       "low": 0.0011205655152215141,
+       "high": 0.055042361910607865,
+       "margin": 0.026366053238082672,
+       "verdict": "better"
+      },
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "recall",
+       "mean": 0.009420802814024033,
+       "low": -0.002482023857635127,
+       "high": 0.02083107021366723
+      },
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "hit_rate",
+       "mean": 0.045454545454545456,
+       "low": -0.030303030303030304,
+       "high": 0.12121212121212122
+      },
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "diversity",
+       "mean": 0.04651264981790022,
+       "low": 0.03953974529197722,
+       "high": 0.05355267949176557
+      },
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "novelty",
+       "mean": -0.7700852845600188,
+       "low": -0.8600584594197056,
+       "high": -0.6873223310955797
+      },
+      {
+       "method": "graph",
+       "other": "spec_defaults",
+       "metric": "tail_share",
+       "mean": -0.010606060606060607,
+       "low": -0.02272727272727273,
+       "high": -0.0015151515151515152
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "ndcg",
+       "mean": 0.17521255001693747,
+       "low": 0.12617834822866283,
+       "high": 0.22288394386104513,
+       "margin": 0.011781592009667358,
+       "verdict": "better"
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "recall",
+       "mean": 0.04966639970069332,
+       "low": 0.03219453114318404,
+       "high": 0.06852685176748124
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "hit_rate",
+       "mean": 0.3787878787878788,
+       "low": 0.25757575757575757,
+       "high": 0.5
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "diversity",
+       "mean": 0.08326759121634743,
+       "low": 0.06915994970635934,
+       "high": 0.09656332911867084
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "novelty",
+       "mean": -3.5469558530468777,
+       "low": -3.7628935512811994,
+       "high": -3.328494133253918
+      },
+      {
+       "method": "graph",
+       "other": "ppr_only",
+       "metric": "tail_share",
+       "mean": -0.4303030303030303,
+       "low": -0.4863636363636363,
+       "high": -0.3757575757575758
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "ndcg",
+       "mean": -0.008208987302622515,
+       "low": -0.04385432655055698,
+       "high": 0.027607148878702036,
+       "margin": 0.030123745741623353,
+       "verdict": "inconclusive"
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "recall",
+       "mean": 0.0009117866573395835,
+       "low": -0.016336379699980044,
+       "high": 0.019041531938997016
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "hit_rate",
+       "mean": 0.030303030303030304,
+       "low": -0.06060606060606061,
+       "high": 0.12121212121212122
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "diversity",
+       "mean": -0.01967487958344546,
+       "low": -0.02574610434698336,
+       "high": -0.013694950035124115
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "novelty",
+       "mean": 0.3798165025860457,
+       "low": 0.30184510137530624,
+       "high": 0.47025448851823054
+      },
+      {
+       "method": "graph",
+       "other": "no_graph",
+       "metric": "tail_share",
+       "mean": 0.0015151515151515152,
+       "low": 0.0,
+       "high": 0.004545454545454546
+      }
+     ]
+    }
+   },
+   "policy": {
+    "summary": {
+     "0": {
+      "ndcg": {
+       "mean": 0.24102264620185263,
+       "low": 0.18797586005512126,
+       "high": 0.2965909270510693
+      },
+      "recall": {
+       "mean": 0.06609193087643118,
+       "low": 0.049989961278997234,
+       "high": 0.0841120448624467
+      },
+      "hit_rate": {
+       "mean": 0.6947368421052632,
+       "low": 0.6,
+       "high": 0.7894736842105263
+      },
+      "diversity": {
+       "mean": 0.4674347337923552,
+       "low": 0.46161464502152644,
+       "high": 0.47341193457967357
+      },
+      "novelty": {
+       "mean": 9.233392642078007,
+       "low": 9.106908445650706,
+       "high": 9.369771415864845
+      },
+      "tail_share": {
+       "mean": 0.0010526315789473684,
+       "low": 0.0,
+       "high": 0.0031578947368421056
+      },
+      "coverage": 0.023818248442652987,
+      "exposure": {
+       "Top 1%": 0.7221052631578947,
+       "1 to 5%": 0.2231578947368421,
+       "5 to 20%": 0.05368421052631579,
+       "20 to 50%": 0.0010526315789473684,
+       "Bottom 50%": 0.0
+      }
+     },
+     "1": {
+      "ndcg": {
+       "mean": 0.2217542948722348,
+       "low": 0.17279821813850493,
+       "high": 0.2733672706515225
+      },
+      "recall": {
+       "mean": 0.06387791587917085,
+       "low": 0.04797955909887787,
+       "high": 0.0817948082203258
+      },
+      "hit_rate": {
+       "mean": 0.6842105263157895,
+       "low": 0.5894736842105263,
+       "high": 0.7789473684210526
+      },
+      "diversity": {
+       "mean": 0.5020761784754302,
+       "low": 0.4966691293449778,
+       "high": 0.5075576307663792
+      },
+      "novelty": {
+       "mean": 9.580630051540073,
+       "low": 9.465461930939437,
+       "high": 9.703992515194953
+      },
+      "tail_share": {
+       "mean": 0.10105263157894732,
+       "low": 0.09999999999999996,
+       "high": 0.10315789473684207
+      },
+      "coverage": 0.021986075485525832,
+      "exposure": {
+       "Top 1%": 0.6673684210526316,
+       "1 to 5%": 0.18736842105263157,
+       "5 to 20%": 0.04421052631578947,
+       "20 to 50%": 0.10105263157894737,
+       "Bottom 50%": 0.0
+      }
+     },
+     "2": {
+      "ndcg": {
+       "mean": 0.205514839268941,
+       "low": 0.15967757417402847,
+       "high": 0.2537450671872814
+      },
+      "recall": {
+       "mean": 0.05627381657768662,
+       "low": 0.042458870031442275,
+       "high": 0.07183791843956963
+      },
+      "hit_rate": {
+       "mean": 0.6736842105263158,
+       "low": 0.5789473684210527,
+       "high": 0.7684210526315789
+      },
+      "diversity": {
+       "mean": 0.5288254110436691,
+       "low": 0.5234874697970717,
+       "high": 0.5341470781360802
+      },
+      "novelty": {
+       "mean": 9.92668589959594,
+       "low": 9.827758483847816,
+       "high": 10.034326778855835
+      },
+      "tail_share": {
+       "mean": 0.19999999999999993,
+       "low": 0.19999999999999993,
+       "high": 0.19999999999999993
+      },
+      "coverage": 0.020031757664590203,
+      "exposure": {
+       "Top 1%": 0.6136842105263158,
+       "1 to 5%": 0.14736842105263157,
+       "5 to 20%": 0.03894736842105263,
+       "20 to 50%": 0.2,
+       "Bottom 50%": 0.0
+      }
+     },
+     "3": {
+      "ndcg": {
+       "mean": 0.1943562332134649,
+       "low": 0.15113824268674356,
+       "high": 0.23926239851272973
+      },
+      "recall": {
+       "mean": 0.05274240657484554,
+       "low": 0.03967544784725441,
+       "high": 0.06764098864354899
+      },
+      "hit_rate": {
+       "mean": 0.6631578947368421,
+       "low": 0.5684210526315789,
+       "high": 0.7578947368421053
+      },
+      "diversity": {
+       "mean": 0.534031931036397,
+       "low": 0.5293254554742262,
+       "high": 0.5385865104512164
+      },
+      "novelty": {
+       "mean": 10.284549047106532,
+       "low": 10.19442027488393,
+       "high": 10.382114024622956
+      },
+      "tail_share": {
+       "mean": 0.3,
+       "low": 0.3,
+       "high": 0.3
+      },
+      "coverage": 0.017711005252229142,
+      "exposure": {
+       "Top 1%": 0.5473684210526316,
+       "1 to 5%": 0.12,
+       "5 to 20%": 0.03263157894736842,
+       "20 to 50%": 0.3,
+       "Bottom 50%": 0.0
+      }
+     }
+    },
+    "differences": [
+     {
+      "method": "1",
+      "other": "0",
+      "metric": "ndcg",
+      "mean": -0.019268351329617805,
+      "low": -0.02540414249284507,
+      "high": -0.013773239612103135,
+      "margin": 0.024102264620185263,
+      "verdict": "worse"
+     },
+     {
+      "method": "1",
+      "other": "0",
+      "metric": "recall",
+      "mean": -0.002214014997260346,
+      "low": -0.003997675475097473,
+      "high": -0.000822135770694244
+     },
+     {
+      "method": "1",
+      "other": "0",
+      "metric": "hit_rate",
+      "mean": -0.010526315789473684,
+      "low": -0.031578947368421054,
+      "high": 0.0
+     },
+     {
+      "method": "1",
+      "other": "0",
+      "metric": "diversity",
+      "mean": 0.03464144468307495,
+      "low": 0.03246258510570777,
+      "high": 0.03670071984592237
+     },
+     {
+      "method": "1",
+      "other": "0",
+      "metric": "novelty",
+      "mean": 0.34723740946206777,
+      "low": 0.3271221661263009,
+      "high": 0.36697426925301196
+     },
+     {
+      "method": "1",
+      "other": "0",
+      "metric": "tail_share",
+      "mean": 0.09999999999999996,
+      "low": 0.09999999999999996,
+      "high": 0.09999999999999996
+     },
+     {
+      "method": "2",
+      "other": "0",
+      "metric": "ndcg",
+      "mean": -0.0355078069329116,
+      "low": -0.04590317124299896,
+      "high": -0.025712675226070333,
+      "margin": 0.024102264620185263,
+      "verdict": "worse"
+     },
+     {
+      "method": "2",
+      "other": "0",
+      "metric": "recall",
+      "mean": -0.009818114298744556,
+      "low": -0.01648506758852895,
+      "high": -0.004650100908173264
+     },
+     {
+      "method": "2",
+      "other": "0",
+      "metric": "hit_rate",
+      "mean": -0.021052631578947368,
+      "low": -0.05263157894736842,
+      "high": 0.0
+     },
+     {
+      "method": "2",
+      "other": "0",
+      "metric": "diversity",
+      "mean": 0.06139067725131386,
+      "low": 0.0578620938721456,
+      "high": 0.06483876713796666
+     },
+     {
+      "method": "2",
+      "other": "0",
+      "metric": "novelty",
+      "mean": 0.6932932575179331,
+      "low": 0.6575202074672634,
+      "high": 0.7275632137997631
+     },
+     {
+      "method": "2",
+      "other": "0",
+      "metric": "tail_share",
+      "mean": 0.19894736842105257,
+      "low": 0.19684210526315782,
+      "high": 0.19999999999999993
+     },
+     {
+      "method": "3",
+      "other": "0",
+      "metric": "ndcg",
+      "mean": -0.04666641298838765,
+      "low": -0.06009419761195328,
+      "high": -0.033885505662610615,
+      "margin": 0.024102264620185263,
+      "verdict": "worse"
+     },
+     {
+      "method": "3",
+      "other": "0",
+      "metric": "recall",
+      "mean": -0.013349524301585642,
+      "low": -0.020224726352144732,
+      "high": -0.007708987923245083
+     },
+     {
+      "method": "3",
+      "other": "0",
+      "metric": "hit_rate",
+      "mean": -0.031578947368421054,
+      "low": -0.07368421052631578,
+      "high": 0.0
+     },
+     {
+      "method": "3",
+      "other": "0",
+      "metric": "diversity",
+      "mean": 0.06659719724404184,
+      "low": 0.06300051099375674,
+      "high": 0.07013598359729115
+     },
+     {
+      "method": "3",
+      "other": "0",
+      "metric": "novelty",
+      "mean": 1.0511564050285263,
+      "low": 1.0039005004523052,
+      "high": 1.0965300257508048
+     },
+     {
+      "method": "3",
+      "other": "0",
+      "metric": "tail_share",
+      "mean": 0.29894736842105263,
+      "low": 0.2968421052631579,
+      "high": 0.3
+     }
+    ],
+    "editorial": [
+     "The Trial (Proc\u00e8s, Le)",
+     "Yi Yi",
+     "The Day of the Doctor",
+     "The General",
+     "The Big Short",
+     "Incendies",
+     "The Magdalene Sisters",
+     "Gallipoli",
+     "The Searchers",
+     "Mean Streets",
+     "Arizona Dream",
+     "The Girl Who Leapt Through Time (Toki o kakeru sh\u00f4jo)",
+     "The Lady Vanishes",
+     "Broadway Danny Rose",
+     "Suspiria",
+     "Infernal Affairs (Mou gaan dou)",
+     "United 93",
+     "Mr. Brooks",
+     "Who's Afraid of Virginia Woolf?",
+     "The Sea Inside (Mar adentro)"
+    ],
+    "slots": [
+     3,
+     6,
+     9
+    ]
+   },
+   "examples": [
+    {
+     "label": "Lowest",
+     "cohort": "returning",
+     "targets": 49,
+     "seeds": [
+      "Lethal Weapon 2",
+      "The Gods Must Be Crazy",
+      "Frequency",
+      "U-571",
+      "What Women Want",
+      "(500) Days of Summer"
+     ],
+     "seed_count": 6,
+     "lists": {
+      "popularity": [
+       {
+        "title": "The Shawshank Redemption",
+        "liked_later": true
+       },
+       {
+        "title": "Pulp Fiction",
+        "liked_later": true
+       },
+       {
+        "title": "Forrest Gump",
+        "liked_later": true
+       },
+       {
+        "title": "The Silence of the Lambs",
+        "liked_later": false
+       },
+       {
+        "title": "The Matrix",
+        "liked_later": true
+       },
+       {
+        "title": "Star Wars: Episode IV - A New Hope",
+        "liked_later": true
+       },
+       {
+        "title": "Schindler's List",
+        "liked_later": true
+       },
+       {
+        "title": "Braveheart",
+        "liked_later": false
+       },
+       {
+        "title": "Fight Club",
+        "liked_later": false
+       },
+       {
+        "title": "The Usual Suspects",
+        "liked_later": false
+       }
+      ],
+      "collaborative": [
+       {
+        "title": "Star Wars: Episode V - The Empire Strikes Back",
+        "liked_later": true
+       },
+       {
+        "title": "Back to the Future",
+        "liked_later": true
+       },
+       {
+        "title": "Star Wars: Episode VI - Return of the Jedi",
+        "liked_later": true
+       },
+       {
+        "title": "Star Wars: Episode IV - A New Hope",
+        "liked_later": true
+       },
+       {
+        "title": "Ferris Bueller's Day Off",
+        "liked_later": false
+       },
+       {
+        "title": "Shrek",
+        "liked_later": false
+       },
+       {
+        "title": "Raiders of the Lost Ark (Indiana Jones and the Raiders of the Lost Ark)",
+        "liked_later": true
+       },
+       {
+        "title": "The Matrix",
+        "liked_later": true
+       },
+       {
+        "title": "Saving Private Ryan",
+        "liked_later": false
+       },
+       {
+        "title": "The Princess Bride",
+        "liked_later": false
+       }
+      ],
+      "semantic": [
+       {
+        "title": "Here on Earth",
+        "liked_later": false
+       },
+       {
+        "title": "The Kid",
+        "liked_later": false
+       },
+       {
+        "title": "Maybe Baby",
+        "liked_later": false
+       },
+       {
+        "title": "P.S.",
+        "liked_later": false
+       },
+       {
+        "title": "Boys and Girls",
+        "liked_later": false
+       },
+       {
+        "title": "Still Crazy",
+        "liked_later": false
+       },
+       {
+        "title": "Beautiful Creatures",
+        "liked_later": false
+       },
+       {
+        "title": "Bossa Nova",
+        "liked_later": false
+       },
+       {
+        "title": "Beautiful",
+        "liked_later": false
+       },
+       {
+        "title": "A Lot Like Love",
+        "liked_later": false
+       }
+      ],
+      "graph": [
+       {
+        "title": "The Patriot",
+        "liked_later": false
+       },
+       {
+        "title": "Lethal Weapon",
+        "liked_later": false
+       },
+       {
+        "title": "300",
+        "liked_later": false
+       },
+       {
+        "title": "Die Hard",
+        "liked_later": false
+       },
+       {
+        "title": "Die Hard 2",
+        "liked_later": false
+       },
+       {
+        "title": "The Untouchables",
+        "liked_later": false
+       },
+       {
+        "title": "Crazy, Stupid, Love.",
+        "liked_later": false
+       },
+       {
+        "title": "The Hunt for Red October",
+        "liked_later": false
+       },
+       {
+        "title": "Top Gun",
+        "liked_later": false
+       },
+       {
+        "title": "Remember the Titans",
+        "liked_later": false
+       }
+      ]
+     },
+     "ndcg": {
+      "popularity": 0.7059054020403313,
+      "collaborative": 0.706583601726363,
+      "semantic": 0.0,
+      "graph": 0.0
+     }
+    },
+    {
+     "label": "Middle",
+     "cohort": "new",
+     "targets": 15,
+     "seeds": [
+      "Star Wars: Episode IV - A New Hope",
+      "The Matrix",
+      "Up",
+      "Inception",
+      "Wreck-It Ralph"
+     ],
+     "seed_count": 5,
+     "lists": {
+      "popularity": [
+       {
+        "title": "The Shawshank Redemption",
+        "liked_later": false
+       },
+       {
+        "title": "Pulp Fiction",
+        "liked_later": false
+       },
+       {
+        "title": "Forrest Gump",
+        "liked_later": false
+       },
+       {
+        "title": "The Silence of the Lambs",
+        "liked_later": false
+       },
+       {
+        "title": "Schindler's List",
+        "liked_later": false
+       },
+       {
+        "title": "Braveheart",
+        "liked_later": false
+       },
+       {
+        "title": "Fight Club",
+        "liked_later": false
+       },
+       {
+        "title": "The Usual Suspects",
+        "liked_later": false
+       },
+       {
+        "title": "Star Wars: Episode V - The Empire Strikes Back",
+        "liked_later": false
+       },
+       {
+        "title": "Raiders of the Lost Ark (Indiana Jones and the Raiders of the Lost Ark)",
+        "liked_later": false
+       }
+      ],
+      "collaborative": [
+       {
+        "title": "Star Wars: Episode V - The Empire Strikes Back",
+        "liked_later": false
+       },
+       {
+        "title": "Fight Club",
+        "liked_later": false
+       },
+       {
+        "title": "The Dark Knight",
+        "liked_later": false
+       },
+       {
+        "title": "Star Wars: Episode VI - Return of the Jedi",
+        "liked_later": false
+       },
+       {
+        "title": "The Lord of the Rings: The Return of the King",
+        "liked_later": false
+       },
+       {
+        "title": "The Godfather",
+        "liked_later": false
+       },
+       {
+        "title": "The Shawshank Redemption",
+        "liked_later": false
+       },
+       {
+        "title": "Forrest Gump",
+        "liked_later": false
+       },
+       {
+        "title": "The Lord of the Rings: The Fellowship of the Ring",
+        "liked_later": false
+       },
+       {
+        "title": "Raiders of the Lost Ark (Indiana Jones and the Raiders of the Lost Ark)",
+        "liked_later": false
+       }
+      ],
+      "semantic": [
+       {
+        "title": "Star Wars: Episode I - The Phantom Menace",
+        "liked_later": false
+       },
+       {
+        "title": "Avatar",
+        "liked_later": true
+       },
+       {
+        "title": "The Iron Giant",
+        "liked_later": false
+       },
+       {
+        "title": "Planet 51",
+        "liked_later": false
+       },
+       {
+        "title": "Star Wars: Episode III - Revenge of the Sith",
+        "liked_later": false
+       },
+       {
+        "title": "Star Wars: Episode VII - The Force Awakens",
+        "liked_later": false
+       },
+       {
+        "title": "Star Wars: The Clone Wars",
+        "liked_later": false
+       },
+       {
+        "title": "Interstellar",
+        "liked_later": false
+       },
+       {
+        "title": "9",
+        "liked_later": false
+       },
+       {
+        "title": "Tron: Legacy",
+        "liked_later": false
+       }
+      ],
+      "graph": [
+       {
+        "title": "Star Wars: Episode V - The Empire Strikes Back",
+        "liked_later": false
+       },
+       {
+        "title": "Star Wars: Episode VI - Return of the Jedi",
+        "liked_later": false
+       },
+       {
+        "title": "The Dark Knight",
+        "liked_later": false
+       },
+       {
+        "title": "Terminator 2: Judgment Day",
+        "liked_later": false
+       },
+       {
+        "title": "Fight Club",
+        "liked_later": false
+       },
+       {
+        "title": "Shrek",
+        "liked_later": false
+       },
+       {
+        "title": "Avatar",
+        "liked_later": true
+       },
+       {
+        "title": "Monsters, Inc.",
+        "liked_later": true
+       },
+       {
+        "title": "The Terminator",
+        "liked_later": false
+       },
+       {
+        "title": "Saving Private Ryan",
+        "liked_later": false
+       }
+      ]
+     },
+     "ndcg": {
+      "popularity": 0.0,
+      "collaborative": 0.0,
+      "semantic": 0.13886244387355456,
+      "graph": 0.14279514403613736
+     }
+    },
+    {
+     "label": "Highest",
+     "cohort": "new",
+     "targets": 615,
+     "seeds": [
+      "Star Wars: Episode IV - A New Hope",
+      "Star Wars: Episode V - The Empire Strikes Back",
+      "Raiders of the Lost Ark (Indiana Jones and the Raiders of the Lost Ark)",
+      "Star Wars: Episode VI - Return of the Jedi",
+      "The Matrix"
+     ],
+     "seed_count": 5,
+     "lists": {
+      "popularity": [
+       {
+        "title": "The Shawshank Redemption",
+        "liked_later": false
+       },
+       {
+        "title": "Pulp Fiction",
+        "liked_later": true
+       },
+       {
+        "title": "Forrest Gump",
+        "liked_later": true
+       },
+       {
+        "title": "The Silence of the Lambs",
+        "liked_later": true
+       },
+       {
+        "title": "Schindler's List",
+        "liked_later": false
+       },
+       {
+        "title": "Braveheart",
+        "liked_later": true
+       },
+       {
+        "title": "Fight Club",
+        "liked_later": true
+       },
+       {
+        "title": "The Usual Suspects",
+        "liked_later": true
+       },
+       {
+        "title": "American Beauty",
+        "liked_later": false
+       },
+       {
+        "title": "The Godfather",
+        "liked_later": true
+       }
+      ],
+      "collaborative": [
+       {
+        "title": "Indiana Jones and the Last Crusade",
+        "liked_later": true
+       },
+       {
+        "title": "Saving Private Ryan",
+        "liked_later": true
+       },
+       {
+        "title": "The Godfather",
+        "liked_later": true
+       },
+       {
+        "title": "Back to the Future",
+        "liked_later": true
+       },
+       {
+        "title": "The Terminator",
+        "liked_later": true
+       },
+       {
+        "title": "Terminator 2: Judgment Day",
+        "liked_later": true
+       },
+       {
+        "title": "The Princess Bride",
+        "liked_later": false
+       },
+       {
+        "title": "American Beauty",
+        "liked_later": false
+       },
+       {
+        "title": "Pulp Fiction",
+        "liked_later": true
+       },
+       {
+        "title": "The Silence of the Lambs",
+        "liked_later": true
+       }
+      ],
+      "semantic": [
+       {
+        "title": "Star Wars: Episode I - The Phantom Menace",
+        "liked_later": true
+       },
+       {
+        "title": "Star Wars: Episode III - Revenge of the Sith",
+        "liked_later": true
+       },
+       {
+        "title": "Star Wars: Episode II - Attack of the Clones",
+        "liked_later": false
+       },
+       {
+        "title": "Star Wars: Episode VII - The Force Awakens",
+        "liked_later": true
+       },
+       {
+        "title": "Star Wars: The Clone Wars",
+        "liked_later": false
+       },
+       {
+        "title": "Terminator 2: Judgment Day",
+        "liked_later": true
+       },
+       {
+        "title": "Interstellar",
+        "liked_later": false
+       },
+       {
+        "title": "Star Trek II: The Wrath of Khan",
+        "liked_later": false
+       },
+       {
+        "title": "Spider-Man 2",
+        "liked_later": true
+       },
+       {
+        "title": "Starship Troopers 2: Hero of the Federation",
+        "liked_later": false
+       }
+      ],
+      "graph": [
+       {
+        "title": "Terminator 2: Judgment Day",
+        "liked_later": true
+       },
+       {
+        "title": "The Terminator",
+        "liked_later": true
+       },
+       {
+        "title": "Indiana Jones and the Last Crusade",
+        "liked_later": true
+       },
+       {
+        "title": "Back to the Future",
+        "liked_later": true
+       },
+       {
+        "title": "Pulp Fiction",
+        "liked_later": true
+       },
+       {
+        "title": "Alien",
+        "liked_later": true
+       },
+       {
+        "title": "Saving Private Ryan",
+        "liked_later": true
+       },
+       {
+        "title": "Aliens",
+        "liked_later": true
+       },
+       {
+        "title": "Indiana Jones and the Temple of Doom",
+        "liked_later": true
+       },
+       {
+        "title": "Jurassic Park",
+        "liked_later": true
+       }
+      ]
+     },
+     "ndcg": {
+      "popularity": 0.62851089260591,
+      "collaborative": 0.8572048559638626,
+      "semantic": 0.59839506697425,
+      "graph": 1.0
+     }
+    }
+   ]
+  }
+ }
+}
