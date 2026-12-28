@@ -6,7 +6,7 @@ from dataclasses import replace
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from src import config, recommend, ui
+from src import config, recommend, small, ui
 from src.recommend import METHODS
 
 VIEWS = ["views/explore.py", "views/network.py", "views/comparison.py"]
@@ -38,8 +38,19 @@ def text(app: AppTest) -> str:
     return " ".join(str(e.value) for kind in ("title", "markdown", "caption", "info", "error", "warning") for e in getattr(app, kind))
 
 
+def test_compact_model_is_used_when_the_full_one_is_absent(tmp_path, monkeypatch, model, cfg):
+    shown = replace(model, cfg=config.load() | {"embedding": cfg["embedding"]})
+    small.save(shown, tmp_path / "demo", 40, {"data_checksum": "fixture", "fitted_on": {}, "picks_in_common": {"graph": 0.95}})
+    monkeypatch.setattr(config, "ARTIFACTS", tmp_path)
+    monkeypatch.setattr(config, "DEMO", tmp_path / "demo")
+    liked = model.features.movies.nlargest(3, "likes")["movieId"].tolist()
+    app = open_view(VIEWS[0], liked)
+    assert "covers the 40 most-liked films" in text(app) and text(app).count("Score **") == 10
+
+
 def test_missing_model_says_what_to_run(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "ARTIFACTS", tmp_path)
+    monkeypatch.setattr(config, "DEMO", tmp_path / "demo")
     app = open_view(VIEWS[0])
     assert "not been built" in app.error[0].value and "build_artifacts.py" in app.code[0].value
 

@@ -56,9 +56,17 @@ Needs Python 3.12. No API key or account.
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+streamlit run app.py
+```
+
+This runs a compact model included in [demo/](demo/README.md). It covers the 6,000 most-liked films in 56 MB, and in a check it made 94% of the same Graph hybrid picks as the full model.
+
+To build the full model of 14,407 films:
+
+```bash
+python -m pip install -r requirements-dev.txt
 python scripts/download_data.py
 python scripts/build_artifacts.py
-streamlit run app.py
 ```
 
 The dataset is a 239 MB download and takes 560 MB once prepared. The built model takes about 1.1 GB. The first build takes about four minutes, including encoding every film description with a 90 MB language model. Use a machine with 16 GB of memory. Without access to the language model, use `python scripts/build_artifacts.py --offline`. It switches to TF-IDF, and the app says so.
@@ -114,7 +122,7 @@ This takes about 20 minutes on an M1 Pro with 16 GB of memory. It tunes on valid
 scripts/check.sh
 ```
 
-This runs the linter and 113 tests on a small made-up dataset, without internet. They cover split order, excluded history, cold starts, repeatable lists, EASE against ridge regression, PageRank against NetworkX, NDCG against scikit-learn, and every screen.
+This runs the linter and 117 tests on a small made-up dataset, without internet. They cover split order, excluded history, cold starts, repeatable lists, EASE against ridge regression, PageRank against NetworkX, NDCG against scikit-learn, and every screen.
 
 ## Choices worth knowing
 
@@ -133,8 +141,8 @@ This runs the linter and 113 tests on a small made-up dataset, without internet.
 
 ## Data and license
 
-Ratings come from [MovieLens 32M](https://grouplens.org/datasets/movielens/32m/), downloaded from GroupLens and not included here. Its terms allow research use with citation, but not commercial use without permission. GroupLens does not endorse this project.
+Ratings come from [MovieLens 32M](https://grouplens.org/datasets/movielens/32m/), downloaded from GroupLens. The raw data is not included here; the compact model derived from it is, under the same terms. Its terms allow research use with citation, but not commercial use without permission. GroupLens does not endorse this project.
 
 > F. Maxwell Harper and Joseph A. Konstan. 2015. The MovieLens Datasets: History and Context. *ACM Transactions on Interactive Intelligent Systems* 5, 4, Article 19. https://doi.org/10.1145/2827872
 
-Code is released under the [MIT License](LICENSE). This is an independent portfolio project, not affiliated with Netflix or any streaming service.
+Code is released under the [MIT License](LICENSE), which does not cover the files in `demo/`. This is an independent portfolio project, not affiliated with Netflix or any streaming service.

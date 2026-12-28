@@ -4,7 +4,7 @@ import pandas as pd
 import pytest
 import scipy.sparse as sp
 
-from src import charts, features, recommend
+from src import charts, features, recommend, small
 from src import graph as gr
 from src.recommend import METHODS
 
@@ -241,3 +241,26 @@ def test_saved_model_gives_the_same_lists(model, tmp_path):
     for method in METHODS:
         first, second = (recommend.recommend(m, method, [1, 4, 7]) for m in (model, loaded))
         assert first.rows.tolist() == second.rows.tolist()
+
+
+def test_one_byte_weights_stay_close():
+    weights = np.random.default_rng(0).normal(0, 0.01, (60, 60)) ** 3 * 1e4
+    near = small.expand(*small.squeeze(weights))
+    assert np.abs(near - weights).max() < 0.01 * np.abs(weights).max() and np.corrcoef(near.ravel(), weights.ravel())[0, 1] > 0.9999
+
+
+def test_compact_model_with_every_film_agrees(model, tmp_path):
+    small.save(model, tmp_path, len(model.ids), {"fitted_on": {}})
+    loaded, meta = small.restore(tmp_path)
+    assert meta["films"] == len(model.ids)
+    assert abs(loaded.similarity - model.similarity).max() < 1e-5 and abs(loaded.step - model.step).max() < 1e-3
+    for method in ("popularity", "collaborative"):
+        first, second = (recommend.recommend(m, method, [1, 4, 7]) for m in (model, loaded))
+        assert first.rows.tolist() == second.rows.tolist()
+
+
+def test_compact_model_keeps_the_most_liked(model, tmp_path):
+    small.save(model, tmp_path, 20, {"fitted_on": {}})
+    loaded, _ = small.restore(tmp_path)
+    likes = model.features.movies["likes"]
+    assert len(loaded.ids) == 20 and loaded.features.movies["likes"].min() >= likes.nlargest(20).min()

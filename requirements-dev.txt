@@ -1,0 +1,10 @@
+# Everything: building the model, the benchmark and the tests. NumPy stays below 2 and Transformers below 5
+# because torch 2.2.2 is the last build for Intel Python on macOS.
+-r requirements.txt
+huggingface-hub==0.36.2
+pytest==9.2.0
+ruff==0.17.8
+scikit-learn==1.10.0
+sentence-transformers==5.7.0
+torch==2.2.2
+transformers==4.57.6

@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT = ROOT / "configs" / "default.yaml"
 TUNED = ROOT / "configs" / "tuned.yaml"
 ARTIFACTS = ROOT / "artifacts"
+DEMO = ROOT / "demo"          # the compact model, kept in the repository
 REPORTS = ROOT / "reports" / "benchmark"
 
 

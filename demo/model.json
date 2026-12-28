@@ -1,0 +1,168 @@
+{
+  "data_checksum": "d472be332d4daa821edc399621853b57",
+  "fitted_on": {
+    "ratings": 32000204,
+    "likes": 15938231,
+    "users": 200948,
+    "films_rated": 84432,
+    "catalog": 14407,
+    "films_with_tags": 14170,
+    "films_with_genres": 14318,
+    "last_rating": 1697164147,
+    "embedder": "all-MiniLM-L6-v2"
+  },
+  "films": 6000,
+  "films_full": 14407,
+  "embedder": "all-MiniLM-L6-v2",
+  "community_names": [
+    "Comedy, Romance, Action",
+    "Horror, Thriller, Drama",
+    "Action, Children, Adventure",
+    "Drama",
+    "Drama, Romance",
+    "Documentary",
+    "Drama, Romance, Comedy",
+    "Horror, Sci-Fi, Thriller",
+    "Animation, Action, Fantasy",
+    "Comedy, Animation, Adventure",
+    "Romance, Drama, Musical"
+  ],
+  "config": {
+    "seed": 42,
+    "data": {
+      "name": "MovieLens 32M",
+      "archive": "ml-32m",
+      "url": "https://files.grouplens.org/datasets/movielens/ml-32m.zip",
+      "md5": "d472be332d4daa821edc399621853b57",
+      "dir": "data/raw/ml-32m",
+      "positive_threshold": 4.0
+    },
+    "split": {
+      "train": 0.7,
+      "validation": 0.15
+    },
+    "eligibility": {
+      "min_history_likes": 3,
+      "new_user_seeds": 5
+    },
+    "catalog": {
+      "min_likes": 20
+    },
+    "embedding": {
+      "backend": "minilm",
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "tfidf_dims": 256,
+      "max_tags": 10
+    },
+    "collaborative": {
+      "shrinkage": 0,
+      "neighbors": 1000
+    },
+    "ease": {
+      "regularization": 1000
+    },
+    "graph": {
+      "neighbors": 25,
+      "min_similarity": 0.3,
+      "like_neighbors": 100,
+      "like_share": 0.8,
+      "popularity_penalty": 0.0,
+      "damping": 0.5,
+      "louvain_resolution": 1.0
+    },
+    "hybrid": {
+      "scaling": "zscore",
+      "weights": {
+        "ppr": 0.25,
+        "ease": 0.375,
+        "semantic": 0.375
+      }
+    },
+    "calibration": {
+      "strength": 0.3,
+      "candidates": 100,
+      "smoothing": 0.01
+    },
+    "live": {
+      "dislike_penalty": 0.5,
+      "min_seeds": 3
+    },
+    "evaluation": {
+      "k": 10,
+      "bootstrap": 2000,
+      "head_share": 0.2,
+      "relevance_margin": 0.05
+    },
+    "tuning": {
+      "people": 5000,
+      "shrinkage": [
+        0,
+        10,
+        100,
+        500
+      ],
+      "like_neighbors_cf": [
+        50,
+        200,
+        1000
+      ],
+      "regularization": [
+        250,
+        500,
+        1000,
+        2000
+      ],
+      "like_neighbors": [
+        25,
+        100
+      ],
+      "like_share": [
+        0.0,
+        0.5,
+        0.8,
+        1.0
+      ],
+      "popularity_penalty": [
+        0.0,
+        0.3,
+        0.6
+      ],
+      "damping": [
+        0.3,
+        0.5,
+        0.8
+      ],
+      "weight_step": 0.125,
+      "min_ppr_weight": 0.25,
+      "calibration": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8
+      ],
+      "calibration_loss": 0.02
+    },
+    "policy": {
+      "slots": [
+        3,
+        6,
+        9
+      ],
+      "list_size": 20,
+      "min_likes": 100,
+      "min_mean_rating": 3.9
+    }
+  },
+  "picks_in_common": {
+    "popularity": 1.0,
+    "collaborative": 1.0,
+    "semantic": 0.63,
+    "ease": 0.991,
+    "graph": 0.941,
+    "calibrated": 0.933
+  }
+}

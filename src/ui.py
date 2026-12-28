@@ -1,11 +1,12 @@
 """Pieces shared by the four views."""
 
 import json
+from pathlib import Path
 
 import numpy as np
 import streamlit as st
 
-from src import config, evaluate, recommend
+from src import config, evaluate, recommend, small
 from src.recommend import METHODS
 
 EXAMPLES = {
@@ -24,26 +25,37 @@ SCORE_HELP = {
 
 
 @st.cache_resource(show_spinner="Loading the film graph…")
-def load_model(stamp: float):
-    return recommend.restore(config.ARTIFACTS / "live")
+def load_model(folder: str, stamp: float):
+    return (small if Path(folder) == config.DEMO else recommend).restore(Path(folder))
+
+
+def saved_model() -> tuple[str, float] | None:
+    """The full model if it has been built here, otherwise the compact one."""
+    for folder in (config.ARTIFACTS / "live", config.DEMO):
+        if (folder / "model.json").exists():
+            return str(folder), (folder / "model.json").stat().st_mtime
+    return None
 
 
 def model():
     """The fitted model, or a clear stop when it has not been built."""
-    saved = config.ARTIFACTS / "live" / "model.json"
-    if not saved.exists():
+    saved = saved_model()
+    if not saved:
         st.error("The film graph has not been built yet. Run these two commands, then reload this page.")
         st.code("python scripts/download_data.py\npython scripts/build_artifacts.py", language="bash")
         st.stop()
-    return load_model(saved.stat().st_mtime)[0]
+    return load_model(*saved)[0]
 
 
 def notices() -> None:
     """Say so when the graph is out of date or uses the fallback. Called once per page."""
-    fitted, meta = load_model((config.ARTIFACTS / "live" / "model.json").stat().st_mtime)
+    fitted, meta = load_model(*saved_model())
     now, then = config.load(), meta["config"]
     if any(now[k] != then[k] for k in ("collaborative", "ease", "graph", "hybrid", "calibration")):
         st.warning("Settings have changed since the graph was built. Run `python scripts/build_artifacts.py` to update it.")
+    if "picks_in_common" in meta:
+        st.caption(f"This version covers the {meta['films']:,} most-liked films. In a check, {meta['picks_in_common']['graph']:.0%} of its "
+                   f"Graph hybrid picks matched the full model of {meta['films_full']:,}.")
     if "TF-IDF" in fitted.features.embedder:
         st.info("Using TF-IDF descriptions, the offline fallback. Results differ from the MiniLM model in the benchmark.")
 
@@ -59,15 +71,15 @@ def results() -> dict | None:
 
 
 @st.cache_data
-def film_labels(stamp: float) -> dict[int, str]:
+def film_labels(folder: str, stamp: float) -> dict[int, str]:
     """movieId to 'Title (year)', most-liked first so that search shows familiar films on top."""
-    films = load_model(stamp)[0].features.movies.sort_values(["likes", "movieId"], ascending=[False, True])
+    films = load_model(folder, stamp)[0].features.movies.sort_values(["likes", "movieId"], ascending=[False, True])
     years = films["year"].astype(object).where(films["year"].notna(), None)
     return {int(i): f"{t} ({y})" if y else t for i, t, y in zip(films["movieId"], films["title"], years, strict=True)}
 
 
 def titles() -> dict[int, str]:
-    return film_labels((config.ARTIFACTS / "live" / "model.json").stat().st_mtime)
+    return film_labels(*saved_model())
 
 
 def use_example(films: list[int]) -> None:
