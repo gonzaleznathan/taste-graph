@@ -11,13 +11,10 @@ result, movies = ui.recommendations(method, liked, disliked), model.features.mov
 st.markdown(f"**{METHODS[method]}**, ten films from {len(model.ids):,}. Change the method in the sidebar to see the list change.")
 if result.fallback:
     st.info(result.fallback)
-for column, (name, value) in zip(st.columns(3), ui.list_stats(model, result.rows).items(), strict=True):
-    column.metric(name, f"{value:.0%}" if "%" in name else f"{value:.2f}", help={
-        "Novelty (bits)": "Higher means fewer people have liked these films.",
-        "Diversity": "Average difference between descriptions in the list. 0 means identical.",
-    }.get(name, "How much of this list comes from the best-known films."))
-
 seeds = model.features.rows([m for m in liked if m not in disliked])
+for column, (name, value) in zip(st.columns(4), ui.list_stats(model, result.rows, seeds).items(), strict=True):
+    column.metric(name, f"{value:.0%}" if "%" in name else f"{value:.2f}", help=ui.STAT_HELP[name])
+
 for place, (row, score) in enumerate(zip(result.rows, result.scores, strict=True), start=1):
     film = movies.iloc[row]
     with st.container(border=True):
@@ -25,6 +22,6 @@ for place, (row, score) in enumerate(zip(result.rows, result.scores, strict=True
         number.markdown(f"**{place}**")
         body.markdown(f"**{ui.titles()[int(film['movieId'])]}**  \n{', '.join(film['genres']) or 'No genres listed'}")
         body.caption(recommend.explain(model, method, int(row), seeds))
-        shown = f"{score:.4f}" if method == "graph" else f"{score:.3f}"
+        shown = f"{score:,.1f}" if method == "popularity" else f"{score:.3f}"
         points.markdown(f"Score **{shown}**", help=ui.SCORE_HELP[method])
 st.caption("Reasons describe how the model ranked a film. They are not a claim about why you like something.")

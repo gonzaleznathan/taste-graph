@@ -2,6 +2,7 @@
 
 import hashlib
 import re
+import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -55,16 +56,37 @@ def checksum(folder: Path) -> str:
     return digest.hexdigest()
 
 
+def pack(archive: Path, name: str, folder: Path, md5: str) -> None:
+    """Turn the downloaded zip into compact files: ratings as typed arrays (0.5 GB, not a 0.9 GB CSV)."""
+    import pyarrow as pa
+    import pyarrow.csv as csv
+
+    types = {"userId": pa.int32(), "movieId": pa.int32(), "rating": pa.float32(), "timestamp": pa.int32()}
+    with zipfile.ZipFile(archive) as source:
+        for small in ("movies.csv", "tags.csv", "README.txt"):
+            (folder / small).write_bytes(source.read(f"{name}/{small}"))
+        with source.open(f"{name}/ratings.csv") as file:
+            table = csv.read_csv(file, convert_options=csv.ConvertOptions(column_types=types))
+    np.savez(folder / "ratings.npz", **{c: table[c].to_numpy() for c in types})
+    (folder / "source.md5").write_text(md5)
+
+
 def load(folder: Path, positive_threshold: float = 4.0) -> Dataset:
+    """Read a folder made by `pack`, or a plain folder of MovieLens CSV files."""
     folder = Path(folder)
-    missing = [n for n in ("movies.csv", "ratings.csv", "tags.csv") if not (folder / n).exists()]
-    if missing:
-        raise DataError(f"Missing {', '.join(missing)} in {folder}. Run: python scripts/download_data.py")
+    packed = (folder / "ratings.npz").exists()
+    missing = [n for n in ("movies.csv", "tags.csv") if not (folder / n).exists()]
+    if missing or not (packed or (folder / "ratings.csv").exists()):
+        raise DataError(f"MovieLens files are missing from {folder}. Run: python scripts/download_data.py")
     movies = pd.read_csv(folder / "movies.csv")
-    ratings = pd.read_csv(folder / "ratings.csv")
     tags = pd.read_csv(folder / "tags.csv", keep_default_na=False)
+    if packed:
+        with np.load(folder / "ratings.npz") as arrays:
+            ratings = pd.DataFrame({c: arrays[c] for c in ("userId", "movieId", "rating", "timestamp")}, copy=False)
+    else:
+        ratings = pd.read_csv(folder / "ratings.csv")
     checks = validate(movies, ratings, tags)
-    checks["checksum"] = checksum(folder)
+    checks["checksum"] = (folder / "source.md5").read_text() if packed else checksum(folder)
 
     parsed = [display_title(t) for t in movies["title"]]
     movies["title"] = [p[0] for p in parsed]
@@ -72,11 +94,10 @@ def load(folder: Path, positive_threshold: float = 4.0) -> Dataset:
     movies["genres"] = [[] if g == NO_GENRE else g.split("|") for g in movies["genres"]]
     movies = movies.sort_values("movieId", ignore_index=True)
 
-    # A repeated user-film pair keeps the latest rating. (latest-small has none.)
-    ratings = ratings.sort_values(["timestamp", "userId", "movieId"], kind="stable")
-    ratings = ratings.drop_duplicates(["userId", "movieId"], keep="last").reset_index(drop=True)
+    if checks["repeated_ratings"]:   # keep the latest
+        ratings = ratings.sort_values("timestamp", kind="stable").drop_duplicates(["userId", "movieId"], keep="last")
     ratings["liked"] = ratings["rating"] >= positive_threshold
-    return Dataset(movies, ratings, tags, checks)
+    return Dataset(movies, ratings.reset_index(drop=True), tags, checks)
 
 
 def validate(movies: pd.DataFrame, ratings: pd.DataFrame, tags: pd.DataFrame) -> dict:
@@ -88,9 +109,9 @@ def validate(movies: pd.DataFrame, ratings: pd.DataFrame, tags: pd.DataFrame) ->
         problems.append("missing movie fields")
     if ratings.isna().any().any():
         problems.append("missing rating fields")
-    known = set(movies["movieId"])
+    known = movies["movieId"].to_numpy()
     for name, frame in (("ratings", ratings), ("tags", tags)):
-        if not set(frame["movieId"]) <= known:
+        if not np.isin(frame["movieId"].unique(), known).all():
             problems.append(f"{name} for unknown movies")
         if len(frame) and not (pd.api.types.is_integer_dtype(frame["timestamp"]) and (frame["timestamp"] > 0).all()):
             problems.append(f"invalid timestamps in {name}")
@@ -103,12 +124,19 @@ def validate(movies: pd.DataFrame, ratings: pd.DataFrame, tags: pd.DataFrame) ->
         "ratings": len(ratings),
         "users": int(ratings["userId"].nunique()),
         "tags": len(tags),
-        "repeated_ratings": int(ratings.duplicated(["userId", "movieId"]).sum()),
+        "repeated_ratings": repeated(ratings),
         "repeated_titles": int(movies["title"].duplicated().sum()),
         "movies_without_year": int((~movies["title"].str.contains(r"\(\d{4}\)\s*$")).sum()),
         "movies_without_genre": int((movies["genres"] == NO_GENRE).sum()),
         "movies_without_tags": int((~movies["movieId"].isin(tags["movieId"])).sum()),
     }
+
+
+def repeated(ratings: pd.DataFrame) -> int:
+    """Ratings beyond the first for the same person and film."""
+    pairs = ratings["userId"].to_numpy(np.int64) << 32 | ratings["movieId"].to_numpy(np.int64)
+    pairs.sort()
+    return int((pairs[1:] == pairs[:-1]).sum())
 
 
 def cutoffs(ratings: pd.DataFrame, train: float, validation: float) -> tuple[int, int]:
@@ -127,42 +155,59 @@ def period(frame: pd.DataFrame, start: int | None = None, end: int | None = None
     return frame[keep]
 
 
+def by_user(frame: pd.DataFrame) -> dict[int, tuple[np.ndarray, np.ndarray, np.ndarray]]:
+    """Each person's films, like flags and times, in time order."""
+    user, film, liked, time = (frame[c].to_numpy() for c in ("userId", "movieId", "liked", "timestamp"))
+    order = np.lexsort((film, time, user))
+    user, film, liked, time = user[order], film[order], liked[order], time[order]
+    people, starts = np.unique(user, return_index=True)
+    parts = zip(*(np.split(x, starts[1:]) for x in (film, liked, time)), strict=True) if len(people) else []
+    return dict(zip(people.tolist(), parts, strict=True))
+
+
 def build_cases(
-    history: pd.DataFrame, window: pd.DataFrame, min_history_likes: int, new_user_seeds: int
+    history: pd.DataFrame, window: pd.DataFrame, min_history_likes: int, new_user_seeds: int, catalog=None
 ) -> tuple[list[Case], dict]:
     """Turn a time window into cases, and count everyone left out and why.
 
     returning: rated films before the window. Seeds are their earlier likes; targets are likes in the window.
     new:       first seen in the window. Seeds are their first few likes; targets are likes at a later timestamp.
     """
-    catalog = set(history["movieId"])
-    before = {u: g for u, g in history.groupby("userId")}
-    cases, counts = [], {"users_in_window": 0, "too_little_history": 0, "too_few_likes": 0, "no_later_likes": 0}
+    catalog = np.unique(history["movieId"] if catalog is None else catalog)
+    before = by_user(history[history["userId"].isin(window["userId"].unique())])
+    counts = {"users_in_window": 0, "too_little_history": 0, "too_few_likes": 0, "no_later_likes": 0}
     counts["window_likes"] = int(window["liked"].sum())
     counts["window_likes_outside_catalog"] = int((window["liked"] & ~window["movieId"].isin(catalog)).sum())
-    for user, rows in window.groupby("userId"):
+    cases = []
+    for user, (film, liked, time) in by_user(window).items():
         counts["users_in_window"] += 1
-        likes = rows[rows["liked"] & rows["movieId"].isin(catalog)].sort_values(["timestamp", "movieId"])
+        good = liked & np.isin(film, catalog)
         if user in before:
-            cohort, past = "returning", before[user]
-            seeds = past.loc[past["liked"], "movieId"]
-            seen, targets = past["movieId"], likes["movieId"]
+            cohort = "returning"
+            seen, past_liked, _ = before[user]
+            seeds, targets = seen[past_liked & np.isin(seen, catalog)], film[good]
             if len(seeds) < min_history_likes:
                 counts["too_little_history"] += 1
                 continue
         else:
             cohort = "new"
-            if len(likes) < new_user_seeds:
+            if good.sum() < new_user_seeds:
                 counts["too_few_likes"] += 1
                 continue
-            moment = likes["timestamp"].iloc[new_user_seeds - 1]
-            seeds = likes.loc[likes["timestamp"] <= moment, "movieId"]
-            seen = rows.loc[rows["timestamp"] <= moment, "movieId"]
-            targets = likes.loc[likes["timestamp"] > moment, "movieId"]
-        if targets.empty:
+            moment = time[good][new_user_seeds - 1]
+            seeds, seen, targets = film[good & (time <= moment)], film[time <= moment], film[good & (time > moment)]
+        if not len(targets):
             counts["no_later_likes"] += 1
             continue
-        cases.append(Case(int(user), cohort, *(np.sort(x.to_numpy()) for x in (seeds, seen, targets))))
+        cases.append(Case(int(user), cohort, np.sort(seeds), np.sort(seen), np.sort(targets)))
     counts["eligible"] = len(cases)
     counts["targets"] = int(sum(len(c.targets) for c in cases))
     return cases, counts
+
+
+def sample(cases: list[Case], size: int, seed: int) -> list[Case]:
+    """A fixed random subset, in the original order."""
+    if len(cases) <= size:
+        return cases
+    keep = np.sort(np.random.default_rng(seed).choice(len(cases), size, replace=False))
+    return [cases[i] for i in keep]

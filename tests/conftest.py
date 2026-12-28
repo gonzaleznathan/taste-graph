@@ -41,7 +41,12 @@ def cfg():
     settings = config.load(tuned=False)
     settings["embedding"]["backend"] = "tfidf"
     settings["embedding"]["tfidf_dims"] = 16
-    settings["graph"]["neighbors"] = 5
+    settings["catalog"]["min_likes"] = 2
+    settings["collaborative"] = {"shrinkage": 5, "neighbors": 20}
+    settings["ease"] = {"regularization": 5}
+    settings["graph"] |= {"neighbors": 5, "like_neighbors": 5}
+    settings["tuning"] |= {"shrinkage": [5], "like_neighbors_cf": [20], "regularization": [5, 20], "like_neighbors": [3, 5],
+                           "like_share": [0.0, 0.5], "damping": [0.5], "weight_step": 0.25, "calibration": [0.2, 0.6]}
     settings["eligibility"] = {"min_history_likes": 2, "new_user_seeds": 3}
     settings["evaluation"]["bootstrap"] = 200
     return settings
@@ -73,6 +78,6 @@ def model(fitted, cfg):
 
 
 @pytest.fixture(scope="session")
-def cases(dataset, cfg, split):
+def cases(dataset, cfg, split, fitted):
     history, window = data.period(dataset.ratings, end=split[0]), data.period(dataset.ratings, *split)
-    return data.build_cases(history, window, **cfg["eligibility"])
+    return data.build_cases(history, window, **cfg["eligibility"], catalog=fitted.ids)

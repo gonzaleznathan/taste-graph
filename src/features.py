@@ -1,7 +1,8 @@
-"""Everything learned from one training period: popularity, co-likes, tags and film embeddings."""
+"""Everything learned from one training period: popularity, who liked what, tags and film embeddings."""
 
 import hashlib
 import json
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -15,10 +16,10 @@ from src.data import Dataset
 @dataclass
 class Features:
     movies: pd.DataFrame       # the eligible catalog, ordered by movieId; adds likes, mean_rating, tags
-    colikes: sp.csr_matrix     # how many people liked both films, zero diagonal
     embeddings: np.ndarray     # one unit-length row per film
     embedder: str
     fitted: dict = field(default_factory=dict)
+    likes: sp.csr_matrix | None = None   # people by films; needed to fit, not kept for the app
 
     @property
     def ids(self) -> np.ndarray:
@@ -95,40 +96,56 @@ def embed_minilm(texts: list[str], model_name: str, cache: Path | None) -> np.nd
 
 def fit(dataset: Dataset, ratings: pd.DataFrame, tags: pd.DataFrame, cfg: dict, cache: Path | None = None) -> Features:
     """Learn from `ratings` and `tags` only. The caller passes one training period and nothing later."""
-    movies = dataset.movies[dataset.movies["movieId"].isin(ratings["movieId"])].reset_index(drop=True)
-    likes = ratings[ratings["liked"]]
-    by_film = tags.pipe(aggregate_tags, cfg["embedding"]["max_tags"])
-    movies["likes"] = movies["movieId"].map(likes.groupby("movieId").size()).fillna(0).astype(int)
-    movies["mean_rating"] = movies["movieId"].map(ratings.groupby("movieId")["rating"].mean())
-    movies["tags"] = [by_film.get(m, []) for m in movies["movieId"]]
+    top = int(dataset.movies["movieId"].max()) + 1
+    film, liked = ratings["movieId"].to_numpy(), ratings["liked"].to_numpy()
+    likes, seen = np.bincount(film[liked], minlength=top), np.bincount(film, minlength=top)
+    total = np.bincount(film, weights=ratings["rating"].to_numpy(np.float64), minlength=top)
 
-    items = np.searchsorted(movies["movieId"].to_numpy(), likes["movieId"].to_numpy())
-    people, user_ids = pd.factorize(likes["userId"], sort=True)
-    matrix = sp.csr_matrix((np.ones(len(likes), dtype=np.float32), (people, items)), shape=(len(user_ids), len(movies)))
-    colikes = (matrix.T @ matrix).tocsr()
-    colikes.setdiag(0)
-    colikes.data[colikes.data < 2] = 0   # one shared fan is noise, and most of the storage
-    colikes.eliminate_zeros()
-    colikes.sort_indices()
+    ids = dataset.movies["movieId"].to_numpy()
+    keep = (seen[ids] > 0) & (likes[ids] >= cfg["catalog"]["min_likes"])
+    movies = dataset.movies[keep].reset_index(drop=True)
+    ids = ids[keep]
+    movies["likes"], movies["mean_rating"] = likes[ids], total[ids] / seen[ids]
+    by_film = aggregate_tags(tags[tags["movieId"].isin(ids)], cfg["embedding"]["max_tags"])
+    movies["tags"] = [by_film.get(m, []) for m in ids.tolist()]
+
+    row = np.full(top, -1)
+    row[ids] = np.arange(len(ids))
+    use = liked & (row[film] >= 0)
+    people, person = np.unique(ratings["userId"].to_numpy()[use], return_inverse=True)
+    matrix = sp.csr_matrix((np.ones(use.sum(), dtype=np.float32), (person, row[film[use]])), shape=(len(people), len(ids)))
 
     embeddings, embedder = embed([describe(r) for r in movies.itertuples()], cfg["embedding"], cfg["seed"], cache)
     fitted = {
         "ratings": len(ratings),
-        "likes": len(likes),
+        "likes": int(liked.sum()),
         "users": int(ratings["userId"].nunique()),
+        "films_rated": int((seen > 0).sum()),
         "catalog": len(movies),
         "films_with_tags": int(movies["tags"].map(bool).sum()),
         "films_with_genres": int(movies["genres"].map(bool).sum()),
         "last_rating": int(ratings["timestamp"].max()),
         "embedder": embedder,
     }
-    return Features(movies, colikes, embeddings, embedder, fitted)
+    return Features(movies, embeddings, embedder, fitted, matrix)
+
+
+def shared_likes(likes: sp.csr_matrix, block: int = 500, workers: int = 4) -> np.ndarray:
+    """For every pair of films, how many people liked both. The diagonal is each film's own likes."""
+    columns, n = likes.tocsc(), likes.shape[1]
+    out = np.empty((n, n), dtype=np.float32)
+
+    def fill(start: int) -> None:
+        out[start : start + block] = (columns[:, start : start + block].T @ likes).toarray()
+
+    with ThreadPoolExecutor(workers) as pool:
+        list(pool.map(fill, range(0, n, block)))
+    return out
 
 
 def save(features: Features, folder: Path) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     features.movies.to_json(folder / "movies.json", orient="records")
-    sp.save_npz(folder / "colikes.npz", features.colikes)
     np.save(folder / "embeddings.npy", features.embeddings)
     (folder / "features.json").write_text(json.dumps(features.fitted, indent=2))
 
@@ -137,4 +154,4 @@ def restore(folder: Path) -> Features:
     movies = pd.read_json(folder / "movies.json", orient="records", dtype={"title": str}, convert_dates=False)
     movies["year"] = movies["year"].astype("Int64")
     fitted = json.loads((folder / "features.json").read_text())
-    return Features(movies, sp.load_npz(folder / "colikes.npz").tocsr(), np.load(folder / "embeddings.npy"), fitted["embedder"], fitted)
+    return Features(movies, np.load(folder / "embeddings.npy"), fitted["embedder"], fitted)

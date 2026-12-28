@@ -7,7 +7,7 @@ from src.recommend import METHODS
 st.title("Research Lab")
 data = ui.results()
 if data is None:
-    st.error("No benchmark results found. Run this command, then reload the page. It takes a few minutes the first time.")
+    st.error("No benchmark results found. Run this command, then reload the page. It takes about 20 minutes.")
     st.code("python scripts/run_benchmark.py", language="bash")
     st.stop()
 
@@ -15,9 +15,9 @@ st.markdown("**Question:** can graph-based recommendations widen discovery witho
 for line in findings.headline(data):
     st.markdown(f"- {line}")
 
-results, sample, slots, people, notes = st.tabs(["Results", "Data and split", "Editorial slots", "Example users", "Definitions and limits"])
+results, sample, tuning, slots, people, notes = st.tabs(["Results", "Data and split", "Calibration", "Editorial slots", "Example users", "Definitions and limits"])
 METRICS = {"ndcg": "NDCG@10", "recall": "Recall@10", "hit_rate": "Hit rate@10"}
-SPREAD = {"diversity": "Diversity", "novelty": "Novelty (bits)", "tail_share": "Tail share"}
+SPREAD = {"diversity": "Diversity", "novelty": "Novelty (bits)", "genre_gap": "Genre gap"}
 
 with results:
     left, right = st.columns(2)
@@ -26,9 +26,10 @@ with results:
     group = right.segmented_control("People", ["all", "returning", "new"], default="all", required=True, format_func=str.capitalize,
                                     help="Returning people had likes before the period began. New people first appear in it.")
     block = data["stages"][stage]["cohorts"][group]
-    st.markdown(f"**{block['people']} people, {block['targets']:,} later likes.** Dots are means and lines are 95% intervals.")
-    if block["people"] < 50:
-        st.warning(f"Only {block['people']} people. Too few to separate the methods on their own.")
+    st.markdown(f"**{block['people']:,} people, {block['targets']:,} later likes.** Dots are means and lines are 95% intervals.")
+    st.markdown("**Graph hybrid against EASE**")
+    st.plotly_chart(charts.lead(data["stages"][stage]["cohorts"]), key="lead", config={"displayModeBar": False})
+    st.markdown("**All six methods**")
     st.plotly_chart(charts.intervals(block["methods"], METRICS), key="relevance", config={"displayModeBar": False})
     st.plotly_chart(charts.intervals(block["methods"], SPREAD), key="discovery", config={"displayModeBar": False})
     a, b = st.columns(2)
@@ -36,18 +37,20 @@ with results:
         st.markdown("**Relevance against coverage**")
         st.plotly_chart(charts.tradeoff(block["methods"]), key="tradeoff", config={"displayModeBar": False})
     with b:
-        st.markdown("**Which films get recommended**")
+        st.markdown("**How well-liked the recommended films are**")
         st.plotly_chart(charts.exposure(block["methods"]), key="exposure", config={"displayModeBar": False})
     st.markdown("**All metrics**")
     table = pd.DataFrame({
-        METHODS[m]: {n: f"{v[k]['mean']:.3f} ({v[k]['low']:.3f} to {v[k]['high']:.3f})" for k, n in (METRICS | SPREAD).items()}
+        METHODS[m]: {n: f"{v[k]['mean']:.3f} ({v[k]['low']:.3f} to {v[k]['high']:.3f})" for k, n in (METRICS | SPREAD | {"tail_share": "Tail share"}).items()}
         | {"Coverage": f"{v['coverage']:.2%}"} for m, v in block["methods"].items()}).T
     st.dataframe(table)
     st.markdown("**Graph hybrid minus each baseline, same people**")
-    st.dataframe(findings.differences(block), hide_index=True)
+    st.dataframe(findings.differences(block, "graph"), hide_index=True)
     margin = data["settings"]["evaluation"]["relevance_margin"]
     st.caption(f"Maintained: the interval includes zero and rules out losing more than {margin:.0%} of the baseline's NDCG@10. "
-               "Inconclusive: it does not rule that out. The rule was set before the test period was scored.")
+               "Inconclusive: it does not rule that out. The rule was set before anything was scored.")
+    st.markdown("**Calibrated version minus the plain hybrid and EASE**")
+    st.dataframe(findings.differences(block, "calibrated"), hide_index=True)
     st.markdown("**Does the graph itself help?** (exploratory)")
     st.dataframe(findings.ablation(data["stages"][stage]["ablation"][group]), hide_index=True)
     st.caption(findings.ablation_note(data))
@@ -71,15 +74,23 @@ with sample:
     st.dataframe(rows, hide_index=True)
     st.markdown(findings.SAMPLE_NOTE)
     d = data["dataset"]
-    st.caption(f"{d['name']}: {d['ratings']:,} ratings, {d['users']} users, {d['movies']:,} films. Checksum {d['checksum'][:12]}. "
+    st.caption(f"{d['name']}: {d['ratings']:,} ratings, {d['users']:,} users, {d['movies']:,} films. Checksum {d['checksum'][:12]}. "
                f"Descriptions encoded with {data['embedder']}. Run {data['run_date']} on {data['machine']}, seed {data['seed']}.")
     with st.expander("Settings used"):
         st.json(data["settings"])
 
+with tuning:
+    st.markdown("Calibration re-orders the hybrid's best candidates so a list's genres match the person's likes. "
+                "More strength means a closer match and less weight on the score. Each strength was tried on validation.")
+    chosen = data["settings"]["calibration"]["strength"]
+    st.plotly_chart(charts.calibration(data["calibration_curve"], chosen), key="calibration", config={"displayModeBar": False})
+    st.caption(f"The filled dot is the setting in use, {chosen}: the strongest one that lost no more than 2% of validation NDCG@10.")
+
 with slots:
     policy = data["stages"]["test"]["policy"]
     st.markdown("What happens offline if one, two or three of the ten graph hybrid slots go to an editorial list? "
-                f"The picks take positions {', '.join(map(str, policy['slots']))}.")
+                f"The picks take positions {', '.join(map(str, policy['slots']))}. "
+                f"Based on a random {policy['people']:,} people from the test period.")
     st.plotly_chart(charts.policy(policy["summary"]), key="policy", config={"displayModeBar": False})
     st.dataframe(findings.policy_table(policy), hide_index=True)
     st.markdown(findings.policy_note(policy))
@@ -88,7 +99,7 @@ with slots:
         st.markdown(", ".join(policy["editorial"]))
 
 with people:
-    st.markdown("Chosen by rule, not by hand: the people with the lowest, middle and highest graph hybrid NDCG@10.")
+    st.markdown("Chosen by rule, not by hand: the people one tenth, half and nine tenths of the way up the graph hybrid NDCG@10 scores.")
     for example in data["stages"]["test"]["examples"]:
         st.subheader(f"{example['label']} score")
         extra = example["seed_count"] - len(example["seeds"])

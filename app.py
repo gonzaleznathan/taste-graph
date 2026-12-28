@@ -16,6 +16,6 @@ ui.sidebar(picker=page.title != "Research Lab")
 with st.sidebar:
     st.caption(
         "Independent portfolio project by Nathan Gonzalez. Not affiliated with any streaming service. "
-        "Ratings: MovieLens ml-latest-small (Harper and Konstan, 2015), from GroupLens, which does not endorse this project."
+        "Ratings: MovieLens 32M (Harper and Konstan, 2015), from GroupLens, which does not endorse this project."
     )
 page.run()

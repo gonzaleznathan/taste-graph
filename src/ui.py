@@ -15,9 +15,11 @@ EXAMPLES = {
 }
 SCORE_HELP = {
     "popularity": "Number of people who liked it. The decimals are its mean rating, used only to break ties.",
-    "collaborative": "Average similarity to your films, from who liked what (0 to 1).",
+    "collaborative": "Average shared-fan similarity to your films.",
     "semantic": "Similarity between its description and the average of your films (at most 1).",
-    "graph": "Weighted percentile among all unseen films (at most 1).",
+    "ease": "Average EASE weight from your films. Higher means a stronger link.",
+    "graph": "Standard deviations above the average unseen film, blended across sources.",
+    "calibrated": "The Graph hybrid score. The order also reflects how well each pick matches your genre mix.",
 }
 
 
@@ -40,7 +42,7 @@ def notices() -> None:
     """Say so when the graph is out of date or uses the fallback. Called once per page."""
     fitted, meta = load_model((config.ARTIFACTS / "live" / "model.json").stat().st_mtime)
     now, then = config.load(), meta["config"]
-    if any(now[k] != then[k] for k in ("collaborative", "graph", "hybrid")):
+    if any(now[k] != then[k] for k in ("collaborative", "ease", "graph", "hybrid", "calibration")):
         st.warning("Settings have changed since the graph was built. Run `python scripts/build_artifacts.py` to update it.")
     if "TF-IDF" in fitted.features.embedder:
         st.info("Using TF-IDF descriptions, the offline fallback. Results differ from the MiniLM model in the benchmark.")
@@ -97,7 +99,7 @@ def sidebar(picker: bool) -> None:
                        placeholder="Search by title", help="Pick three or more.")
         st.multiselect("Films you dislike (optional)", list(names), format_func=names.get, key="disliked",
                        placeholder="Search by title",
-                       help="Never recommended. Films with similar descriptions move down in the Semantic and Graph hybrid lists.")
+                       help="Never recommended. Films with similar descriptions move down in the Semantic and both Graph hybrid lists.")
         st.radio("Method", list(METHODS), format_func=METHODS.get, key="method")
         for key in keys:
             kept[key] = st.session_state[key]
@@ -122,11 +124,28 @@ def recommendations(method: str, liked: list[int], disliked: list[int], n: int =
     return recommend.recommend(model(), method, liked, disliked, n=n, dislike_penalty=config.load()["live"]["dislike_penalty"])
 
 
-def list_stats(fitted, rows: np.ndarray) -> dict[str, float]:
+def neighbors(fitted, links, row: int, n: int = 5) -> list[tuple[int, float]]:
+    """The strongest links of one film, as (movieId, weight)."""
+    start, end = links.indptr[row], links.indptr[row + 1]
+    others, weights = links.indices[start:end], links.data[start:end]
+    return [(int(fitted.ids[others[i]]), float(weights[i])) for i in np.lexsort((others, -weights))[:n]]
+
+
+def list_stats(fitted, rows: np.ndarray, seeds: np.ndarray) -> dict[str, float]:
     novelty = evaluate.surprise(fitted.features.movies["likes"].to_numpy())
-    place = evaluate.popularity_rank_share(fitted.features)
+    place, smoothing = evaluate.popularity_rank_share(fitted.features), fitted.cfg["calibration"]["smoothing"]
+    mix = recommend.genre_mix(fitted, [seeds])[0]
     return {
         "Novelty (bits)": float(novelty[rows].mean()),
-        "Diversity": evaluate.diversity(rows, fitted.features.embeddings),
+        "Diversity": float(evaluate.diversity(rows[None, :], fitted.features.embeddings)[0]),
+        "Genre gap": float(recommend.genre_gap(mix, fitted.genres[rows].mean(axis=0), smoothing)),
         "From the most-liked 5%": float((place[rows] < 0.05).mean()),
     }
+
+
+STAT_HELP = {
+    "Novelty (bits)": "Higher means fewer people have liked these films.",
+    "Diversity": "Average difference between descriptions in the list. 0 means identical.",
+    "Genre gap": "Distance between the genre mix of your films and of this list. 0 is a perfect match.",
+    "From the most-liked 5%": "How much of this list comes from the best-known films.",
+}

@@ -55,10 +55,9 @@ def test_equal_timestamps_stay_together():
     assert data.period(ratings, end=first)["timestamp"].tolist() == [1, 2]
 
 
-def test_cases_never_use_the_future(dataset, split, cases):
+def test_cases_never_use_the_future(dataset, split, cases, fitted):
     listed, counts = cases
     when = dataset.ratings.set_index(["userId", "movieId"])["timestamp"]
-    train = set(data.period(dataset.ratings, end=split[0])["movieId"])
     assert {c.cohort for c in listed} == {"returning", "new"}
     assert counts["eligible"] == len(listed) > 5
     for case in listed:
@@ -68,7 +67,7 @@ def test_cases_never_use_the_future(dataset, split, cases):
         assert times["targets"].min() >= split[0] and times["targets"].max() < split[1]
         assert set(case.seeds) <= set(case.seen)
         assert not set(case.targets) & set(case.seen)
-        assert set(case.targets) <= train
+        assert set(case.targets) <= set(fitted.ids)
 
 
 def test_excluded_people_are_counted(cases):
@@ -82,3 +81,40 @@ def test_tied_first_likes_all_become_seeds():
     window = pd.DataFrame({"userId": 2, "movieId": range(1, 7), "rating": 5.0, "timestamp": [5, 6, 6, 6, 7, 8], "liked": True})
     [case], _ = data.build_cases(history, window, 1, 2)
     assert np.array_equal(case.seeds, [1, 2, 3, 4]) and np.array_equal(case.targets, [5, 6])
+
+
+def test_packed_data_equals_the_csv(folder, tmp_path):
+    import zipfile
+
+    archive = tmp_path / "x.zip"
+    with zipfile.ZipFile(archive, "w") as out:
+        for name in ("movies.csv", "ratings.csv", "tags.csv"):
+            out.write(folder / name, f"ml/{name}")
+        out.writestr("ml/README.txt", "terms")
+    packed = tmp_path / "packed"
+    packed.mkdir()
+    data.pack(archive, "ml", packed, "abc")
+    first, second = data.load(folder), data.load(packed)
+    assert second.checks["checksum"] == "abc"
+    pd.testing.assert_frame_equal(first.ratings, second.ratings, check_dtype=False)
+    assert first.movies["title"].tolist() == second.movies["title"].tolist()
+
+
+def test_repeated_ratings_are_counted_and_the_latest_kept(folder, tmp_path):
+    for name in ("movies", "tags"):
+        (tmp_path / f"{name}.csv").write_bytes((folder / f"{name}.csv").read_bytes())
+    ratings = pd.read_csv(folder / "ratings.csv")
+    again = ratings.head(1).assign(rating=0.5, timestamp=ratings["timestamp"].max() + 1)
+    pd.concat([again, ratings]).to_csv(tmp_path / "ratings.csv", index=False)
+    loaded = data.load(tmp_path)
+    assert loaded.checks["repeated_ratings"] == 1 and len(loaded.ratings) == len(ratings)
+    row = loaded.ratings.merge(again[["userId", "movieId"]])
+    assert row["rating"].tolist() == [0.5]
+
+
+def test_sample_is_fixed_and_ordered(cases):
+    listed = cases[0]
+    picked = data.sample(listed, 4, 42)
+    assert [c.user for c in picked] == [c.user for c in data.sample(listed, 4, 42)]
+    assert [c.user for c in picked] == sorted(c.user for c in picked) and len(picked) == 4
+    assert data.sample(listed, 10_000, 42) is listed

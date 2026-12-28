@@ -2,9 +2,11 @@
 seed: 42
 
 data:
-  url: https://files.grouplens.org/datasets/movielens/ml-latest-small.zip
-  md5: 31a303aabbc519bd33d025e44d6c2570   # published by GroupLens next to the file
-  dir: data/raw/ml-latest-small
+  name: MovieLens 32M
+  archive: ml-32m
+  url: https://files.grouplens.org/datasets/movielens/ml-32m.zip
+  md5: d472be332d4daa821edc399621853b57   # published by GroupLens next to the file
+  dir: data/raw/ml-32m
   positive_threshold: 4.0
 
 split:                       # global and chronological; equal timestamps stay together
@@ -15,6 +17,9 @@ eligibility:
   min_history_likes: 3       # returning users: likes needed before the window opens
   new_user_seeds: 5          # new users: their first likes in the window become the seeds
 
+catalog:
+  min_likes: 20              # films need this many likes before the window to be recommendable
+
 embedding:
   backend: minilm            # minilm, or tfidf (the labeled offline fallback)
   model: sentence-transformers/all-MiniLM-L6-v2
@@ -22,17 +27,29 @@ embedding:
   max_tags: 10
 
 collaborative:
-  shrinkage: 10
-  min_support: 2             # two people must like both films before they count as neighbors
+  shrinkage: 100
+  neighbors: 200
+
+ease:
+  regularization: 500
 
 graph:
-  neighbors: 15
+  neighbors: 25              # description links per film
   min_similarity: 0.30
-  damping: 0.85
+  like_neighbors: 25         # shared-fan links per film
+  like_share: 0.50           # chance that a step follows a shared-fan link
+  popularity_penalty: 0.0    # divides PageRank by overall PageRank to this power
+  damping: 0.50
   louvain_resolution: 1.0
 
 hybrid:
-  weights: {ppr: 0.50, collaborative: 0.25, semantic: 0.25}
+  scaling: zscore            # zscore or percentile
+  weights: {ppr: 0.25, ease: 0.50, semantic: 0.25}
+
+calibration:
+  strength: 0.20
+  candidates: 100
+  smoothing: 0.01
 
 live:
   dislike_penalty: 0.50      # demo only; never part of the benchmark
@@ -40,21 +57,26 @@ live:
 
 evaluation:
   k: 10
-  bootstrap: 10000
+  bootstrap: 2000
   head_share: 0.20           # "head" = the most-liked 20% of the catalog
-  relevance_margin: 0.10     # losing more than 10% of a baseline's NDCG@10 counts as material
+  relevance_margin: 0.05     # losing more than 5% of a baseline's NDCG@10 counts as material
 
-tuning:                      # searched on validation only, scored by NDCG@10 over all eligible users
-  shrinkage: [0, 5, 10, 25, 50]
-  min_support: [2, 3]
-  neighbors: [10, 15, 25]
-  min_similarity: [0.30, 0.50]
-  damping: [0.50, 0.70, 0.85]
-  weight_step: 0.25
+tuning:                      # searched on validation only, scored by NDCG@10
+  people: 5000
+  shrinkage: [0, 10, 100, 500]
+  like_neighbors_cf: [50, 200, 1000]
+  regularization: [250, 500, 1000, 2000]
+  like_neighbors: [25, 100]
+  like_share: [0.0, 0.5, 0.8, 1.0]
+  popularity_penalty: [0.0, 0.3, 0.6]
+  damping: [0.3, 0.5, 0.8]
+  weight_step: 0.125
   min_ppr_weight: 0.25       # below this it would no longer be a graph method
+  calibration: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8]
+  calibration_loss: 0.02     # most NDCG@10 that calibration may cost
 
 policy:
   slots: [3, 6, 9]           # one, two or three editorial picks go to these positions, in order
   list_size: 20
-  min_likes: 5
-  min_mean_rating: 4.0
+  min_likes: 100
+  min_mean_rating: 3.9

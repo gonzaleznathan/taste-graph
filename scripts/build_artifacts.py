@@ -23,10 +23,10 @@ def main() -> None:
     dataset = data.load(config.ROOT / cfg["data"]["dir"], cfg["data"]["positive_threshold"])
     fitted = features.fit(dataset, dataset.ratings, dataset.tags, cfg, config.ARTIFACTS / "minilm_cache.npz")
     model = recommend.fit(fitted, cfg)
-    meta = {"data_checksum": dataset.checks["checksum"], "config": cfg, "fitted_on": fitted.fitted}
+    meta = {"data_checksum": dataset.checks["checksum"], "fitted_on": fitted.fitted}
     recommend.save(model, config.ARTIFACTS / "live", meta)
-    print(f"{len(model.ids)} films, {model.graph.nnz // 2} links, {len(model.community_names)} groups, "
-          f"embeddings: {fitted.embedder}. Built in {time.time() - began:.0f}s.")
+    print(f"{len(model.ids)} films, {model.like_links.nnz // 2} shared-fan links, {model.text_links.nnz // 2} description links, "
+          f"{len(model.community_names)} groups, embeddings: {fitted.embedder}. Built in {time.time() - began:.0f}s.")
 
 
 if __name__ == "__main__":

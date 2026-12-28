@@ -1,6 +1,7 @@
 """Every view, run without a browser against a model built from the fixture."""
 
 import json
+from dataclasses import replace
 
 import pytest
 from streamlit.testing.v1 import AppTest
@@ -14,8 +15,8 @@ PICKS = [1, 4, 7]
 
 @pytest.fixture
 def built(tmp_path, monkeypatch, model, cfg):
-    live = config.load() | {"embedding": cfg["embedding"]}
-    recommend.save(model, tmp_path / "live", {"data_checksum": "fixture", "config": live})
+    shown = replace(model, cfg=config.load() | {"embedding": cfg["embedding"]})
+    recommend.save(shown, tmp_path / "live", {"data_checksum": "fixture"})
     monkeypatch.setattr(config, "ARTIFACTS", tmp_path)
     monkeypatch.setattr(ui, "EXAMPLES", {"Example": PICKS})
     return tmp_path
@@ -62,13 +63,13 @@ def test_explore_lists_ten_unseen_films(built, method):
 @pytest.mark.parametrize("method", METHODS)
 def test_network_draws_and_describes(built, method):
     app = open_view(VIEWS[1], PICKS, method)
-    assert "**Group:**" in text(app) and "linked films**" in text(app)
+    assert "**Group:**" in text(app) and ("fans in common**" in text(app) or "similar descriptions**" in text(app))
 
 
 def test_comparison_shows_all_methods(built):
     app = open_view(VIEWS[2], PICKS)
-    assert [s.value for s in app.subheader][:4] == list(METHODS.values())
-    assert all(len(app.dataframe[i].value) == 10 for i in range(4))
+    assert [s.value for s in app.subheader][:6] == list(METHODS.values())
+    assert all(len(app.dataframe[i].value) == 10 for i in range(6))
 
 
 def test_films_survive_a_visit_to_research_lab(built):
@@ -92,13 +93,13 @@ def test_research_lab_shows_the_saved_numbers():
     app = open_view("views/research.py")
     graph = saved["stages"]["test"]["cohorts"]["all"]["methods"]["graph"]
     assert f"NDCG@10 {graph['ndcg']['mean']:.3f} against" in text(app)
-    assert f"{saved['stages']['test']['cohorts']['all']['people']} people" in text(app)
+    assert f"{saved['stages']['test']['cohorts']['all']['people']:,} people" in text(app)
 
 
 def test_saved_benchmark_matches_current_settings():
     """The numbers on show were made with the settings in the repository."""
     saved, now = json.loads((config.REPORTS / "metrics.json").read_text()), config.load()
-    for part in ("collaborative", "graph", "hybrid", "eligibility", "evaluation", "split"):
+    for part in ("collaborative", "ease", "graph", "hybrid", "calibration", "catalog", "eligibility", "evaluation", "split"):
         assert saved["settings"][part] == now[part], part
 
 

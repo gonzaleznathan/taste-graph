@@ -1,6 +1,7 @@
-"""A sparse graph of films joined by similar descriptions. It is a map of films, not of people."""
+"""A sparse graph of films. Links mean similar descriptions, or fans in common. No person is ever a node."""
 
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 
 import networkx as nx
 import numpy as np
@@ -63,20 +64,42 @@ def community_names(movies: pd.DataFrame, label: np.ndarray) -> list[str]:
     return names
 
 
-def pagerank(graph: sp.csr_matrix, restart: np.ndarray, damping: float, tol: float = 1e-10, limit: int = 300) -> np.ndarray:
+def walk(text: sp.csr_matrix, likes: sp.csr_matrix, like_share: float) -> sp.csr_matrix:
+    """Step probabilities. A walker takes a shared-fan link with chance `like_share`, otherwise a description link.
+
+    A film with only one kind of link always uses it. A film with none keeps the walker where it is.
+    """
+    def rows(matrix):
+        total = np.asarray(matrix.sum(axis=1)).ravel()
+        return sp.diags(np.divide(1.0, total, out=np.zeros_like(total), where=total > 0)) @ matrix, total > 0
+
+    (a, has_text), (b, has_likes) = rows(text), rows(likes)
+    if like_share == 0:
+        has_likes = np.zeros_like(has_likes)
+    if like_share == 1:
+        has_text = np.zeros_like(has_text)
+    share = np.where(has_text & has_likes, like_share, has_likes.astype(float))
+    step = sp.diags(share) @ b + sp.diags(np.where(has_text, 1 - share, 0.0)) @ a
+    return (step + sp.diags((~has_text & ~has_likes).astype(float))).tocsr()
+
+
+def pagerank(step: sp.csr_matrix, restart: np.ndarray, damping: float, tol: float = 1e-5, workers: int = 6,
+             block: int = 64) -> np.ndarray:
     """Personalized PageRank for many people at once. `restart` has one row per person, each summing to 1.
 
-    A walker on a film with no neighbors returns to that person's liked films.
+    Stops when the walk still to come could move less than `tol` of the total.
     """
-    degree = np.asarray(graph.sum(axis=1)).ravel()
-    step = sp.diags(np.divide(1.0, degree, out=np.zeros_like(degree), where=degree > 0)) @ graph
-    pull = step.T.tocsr()
-    stuck = degree == 0
-    rank = restart.copy()
-    for _ in range(limit):
-        after = damping * ((pull @ rank.T).T + rank[:, stuck].sum(axis=1, keepdims=True) * restart) + (1 - damping) * restart
-        change = np.abs(after - rank).sum(axis=1).max(initial=0)
-        rank = after
-        if change < tol:
-            break
-    return rank
+    pull = step.T.tocsr().astype(np.float32)
+    rounds = max(1, int(np.ceil(np.log(tol) / np.log(damping)))) if damping > 0 else 0
+
+    def solve(start: np.ndarray) -> np.ndarray:
+        start = np.ascontiguousarray(start.T, dtype=np.float32)
+        rank = start.copy()
+        for _ in range(rounds):
+            rank = damping * (pull @ rank) + (1 - damping) * start
+        return rank.T
+
+    # Small blocks of people stay in the processor cache, which is several times faster.
+    parts = [restart[i : i + block] for i in range(0, len(restart), block)]
+    with ThreadPoolExecutor(workers) as pool:
+        return np.concatenate(list(pool.map(solve, parts)))

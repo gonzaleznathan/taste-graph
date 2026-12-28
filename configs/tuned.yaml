@@ -1,14 +1,20 @@
 # Written by scripts/run_benchmark.py: chosen by NDCG@10 on the validation period only.
 params:
   collaborative:
-    shrinkage: 10
-    min_support: 2
+    shrinkage: 0
+    neighbors: 1000
+  ease:
+    regularization: 1000
   graph:
-    neighbors: 25
-    min_similarity: 0.3
+    like_neighbors: 100
+    like_share: 0.8
     damping: 0.5
+    popularity_penalty: 0.0
   hybrid:
+    scaling: zscore
     weights:
       ppr: 0.25
-      collaborative: 0.75
-      semantic: 0.0
+      ease: 0.375
+      semantic: 0.375
+  calibration:
+    strength: 0.3
