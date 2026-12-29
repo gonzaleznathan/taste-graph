@@ -2,6 +2,8 @@
 
 **Can a graph of similar films help people discover more, without making recommendations worse?**
 
+**[Open the live app](https://taste-graph.streamlit.app)** (no install or sign-in; it may take a moment to wake up). It uses a compact model of the 6,000 most-liked films.
+
 TasteGraph recommends films from the ones you like in six different ways, shows the graph behind them, and measures all six on 32 million real MovieLens ratings.
 
 ![The taste network, with three film noirs as the starting point](docs/images/network.jpg)
